@@ -1,6 +1,10 @@
 {
   "name": "staticbox",
-  "owner": { "name": "StaticBox", "email": "hello@staticbox.co" },
+  "description": "StaticBox: a real Chrome on a fixed US home IP for your agent, as a Claude Code plugin (MCP server and skill).",
+  "owner": {
+    "name": "StaticBox",
+    "email": "hello@staticbox.co"
+  },
   "plugins": [
     {
       "name": "staticbox",
