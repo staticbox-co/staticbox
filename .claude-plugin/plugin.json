@@ -1,0 +1,10 @@
+{
+  "name": "staticbox",
+  "version": "1.0.0",
+  "description": "A real Chrome on a fixed US home IP for your agent: stays signed in to your accounts, opens sites that turn away cloud servers, and you can watch it live.",
+  "author": { "name": "StaticBox", "email": "hello@staticbox.co", "url": "https://staticbox.co" },
+  "homepage": "https://staticbox.co",
+  "repository": "https://github.com/staticbox-co/staticbox",
+  "license": "MIT",
+  "keywords": ["browser", "chrome", "residential-ip", "web", "mcp", "automation"]
+}

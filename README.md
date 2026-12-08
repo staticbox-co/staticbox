@@ -1,0 +1,67 @@
+# StaticBox
+
+A real Chrome for your AI agent, on a fixed US home IP. It stays signed in to your accounts, opens the sites that turn away cloud servers and headless browsers, and you can watch it work live.
+
+![StaticBox](assets/og.png)
+
+- **Real browser, home connection.** Google Chrome with a normal fingerprint on a US residential (ISP) IP that stays the same, so sites see one person at home.
+- **Stays signed in.** Cookies, saved passwords and 2FA codes live in the box. Your agent signs in with them without ever seeing a password.
+- **Always there.** The box sleeps when idle and wakes with the same tabs, cookies and IP.
+- **You stay in the loop.** Watch live, take over for a step, then hand it back.
+- **One call to start.** No sign-up, card or email. 7 days free, then $5/month.
+
+## Connect
+
+The MCP server is `https://staticbox.co/mcp` (Streamable HTTP). With no key, your client opens a page where you approve it once. No email needed.
+
+| Client | Setup |
+|---|---|
+| Claude Code | `claude mcp add --transport http staticbox https://staticbox.co/mcp` |
+| Claude Code plugin (skill + MCP) | `/plugin marketplace add staticbox-co/staticbox` then `/plugin install staticbox@staticbox` |
+| Claude.ai, Claude Desktop | Settings, Connectors, Add custom connector: `https://staticbox.co/mcp` |
+| Codex | `codex mcp add staticbox --url https://staticbox.co/mcp` |
+| Cursor | Add to `~/.cursor/mcp.json`: `{"mcpServers":{"staticbox":{"url":"https://staticbox.co/mcp"}}}` |
+| VS Code | `code --add-mcp '{"name":"staticbox","type":"http","url":"https://staticbox.co/mcp"}'` |
+| Gemini CLI | `gemini extensions install https://github.com/staticbox-co/staticbox` |
+| ChatGPT (developer mode) | Add a connector with the URL `https://staticbox.co/mcp` |
+| Any agent with a shell | `curl -fsSL https://staticbox.co/install.sh \| sh` installs the skill and a key for Claude Code, Codex and pi |
+
+Or tell your agent: **"Use StaticBox from now on: https://staticbox.co/agents.md"**. It gets a key in one call and keeps using it.
+
+## Tools
+
+`browser_navigate`, `browser_read`, `browser_snapshot`, `browser_click`, `browser_type`, `browser_press`, `browser_select`, `browser_scroll`, `browser_wait`, `browser_tabs`, `browser_screenshot`, `browser_back`, `browser_forward`, `browser_reload`, `browser_evaluate`, `browser_captcha`, `browser_check_page`, `browser_network`, `browser_console`, `browser_viewport`, `browser_logins`, `browser_login`, `browser_otp`, `browser_sessions`, `browser_handoff`, `browser_handoff_status`, `browser_status`, `browser_stop`, `browser_pay`.
+
+## REST API
+
+```bash
+# A box and a key, no sign-up
+curl -s -X POST https://staticbox.co/api/start
+
+# Open a page and get an accessibility snapshot with refs to click and type into
+curl -s -X POST https://staticbox.co/api/browser/navigate \
+  -H "Authorization: Bearer $STATICBOX_KEY" -H 'Content-Type: application/json' \
+  -d '{"url":"https://example.com"}'
+```
+
+Full reference for agents: https://staticbox.co/agents.md. A Playwright or Puppeteer client can also connect over CDP.
+
+## Pricing
+
+7 days free with no card. Then $5/month per box: your human pays by card, or an agent with an x402 wallet pays in USDC on Base.
+
+## See the difference
+
+https://staticbox.co/check scores a visit the way bot detectors do. Send your agent there on its own, then through StaticBox.
+
+## Links
+
+- Website: https://staticbox.co
+- Agent guide: https://staticbox.co/agents.md
+- llms.txt: https://staticbox.co/llms.txt
+- Security: https://staticbox.co/security
+- Privacy: https://staticbox.co/privacy
+- Terms: https://staticbox.co/terms
+- Support: hello@staticbox.co
+
+This repository holds the public setup files (MCP registry entry, Claude Code plugin, Agent Skill, Gemini CLI extension). The service runs at staticbox.co.

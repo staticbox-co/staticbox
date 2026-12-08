@@ -1,0 +1,9 @@
+{
+  "name": "staticbox",
+  "version": "1.0.0",
+  "description": "A real Chrome on a fixed US home IP for your agent: stays signed in, opens sites that turn away cloud servers, watch it live.",
+  "mcpServers": {
+    "staticbox": { "httpUrl": "https://staticbox.co/mcp" }
+  },
+  "contextFileName": "GEMINI.md"
+}
