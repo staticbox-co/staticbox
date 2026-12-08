@@ -30,7 +30,7 @@ Or tell your agent: **"Use StaticBox from now on: https://staticbox.co/agents.md
 
 ## Tools
 
-`browser_navigate`, `browser_read`, `browser_snapshot`, `browser_click`, `browser_type`, `browser_press`, `browser_select`, `browser_scroll`, `browser_wait`, `browser_tabs`, `browser_screenshot`, `browser_back`, `browser_forward`, `browser_reload`, `browser_evaluate`, `browser_captcha`, `browser_check_page`, `browser_network`, `browser_console`, `browser_viewport`, `browser_logins`, `browser_login`, `browser_otp`, `browser_sessions`, `browser_handoff`, `browser_handoff_status`, `browser_status`, `browser_stop`, `browser_pay`.
+`browser_navigate`, `browser_read`, `browser_snapshot`, `browser_click`, `browser_type`, `browser_press`, `browser_select`, `browser_upload`, `browser_scroll`, `browser_wait`, `browser_tabs`, `browser_screenshot`, `browser_back`, `browser_forward`, `browser_reload`, `browser_evaluate`, `browser_captcha`, `browser_check_page`, `browser_network`, `browser_console`, `browser_viewport`, `browser_logins`, `browser_login`, `browser_otp`, `browser_sessions`, `browser_handoff`, `browser_handoff_status`, `browser_status`, `browser_stop`, `browser_pay`.
 
 ## REST API
 
