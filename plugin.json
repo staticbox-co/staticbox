@@ -1,0 +1,14 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "staticbox",
+  "version": "1.3.0",
+  "description": "Check pages in a persistent Chrome browser and hand the live session to its operator.",
+  "author": {
+    "name": "StaticBox",
+    "url": "https://staticbox.co"
+  },
+  "homepage": "https://staticbox.co",
+  "repository": "https://github.com/staticbox-co/staticbox",
+  "license": "MIT",
+  "keywords": ["browser", "testing", "mcp"]
+}
