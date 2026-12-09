@@ -23,7 +23,8 @@ The MCP server is `https://staticbox.co/mcp` (Streamable HTTP). With no key, you
 | Codex plugin (skill + MCP) | `codex plugin marketplace add staticbox-co/staticbox` then `codex plugin add staticbox@staticbox` |
 | Cursor | Add to `~/.cursor/mcp.json`: `{"mcpServers":{"staticbox":{"url":"https://staticbox.co/mcp"}}}` |
 | OpenCode | [Connect StaticBox to OpenCode](#opencode) |
-| VS Code | `code --add-mcp '{"name":"staticbox","type":"http","url":"https://staticbox.co/mcp"}'` |
+| VS Code | [Install in VS Code](https://vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522staticbox%2522%252C%2522type%2522%253A%2522http%2522%252C%2522url%2522%253A%2522https%253A%252F%252Fstaticbox.co%252Fmcp%2522%257D) or [use the CLI](#vs-code) |
+| GitHub Copilot CLI | [Install the StaticBox plugin](#github-copilot-cli) |
 | Gemini CLI | `gemini extensions install https://github.com/staticbox-co/staticbox` |
 | ChatGPT (developer mode) | Add a connector with the URL `https://staticbox.co/mcp` |
 | Any agent with a shell | `curl -fsSL https://staticbox.co/install.sh \| sh` installs the skill and a key for Claude Code, Codex and pi |
@@ -33,6 +34,27 @@ Or tell your agent: **"Use StaticBox from now on: https://staticbox.co/agents.md
 For the [standalone Agent Skill](https://www.skills.sh/staticbox-co/staticbox/staticbox), run `npx skills add staticbox-co/staticbox --skill staticbox`. In a connected client, try “Open https://example.com in StaticBox and tell me its page title.”
 
 The [Cursor plugin package](.cursor-plugin/plugin.json) bundles the same skill and StaticBox connection. To try the same workflow in Cursor, add the MCP connection above and run `npx skills add staticbox-co/staticbox --skill staticbox --agent cursor`. The plugin is free to install. Keeping a hosted StaticBox after its seven-day trial costs $5/month through StaticBox.
+
+### VS Code
+
+Open the install link above and review the StaticBox server in VS Code. To add the server from a terminal, run:
+
+```sh
+code --add-mcp '{"name":"staticbox","type":"http","url":"https://staticbox.co/mcp"}'
+```
+
+Start the server from the MCP server list and approve the connection in your browser.
+
+### GitHub Copilot CLI
+
+Install the plugin to add the StaticBox browser connector and skill.
+
+```sh
+copilot plugin marketplace add staticbox-co/staticbox
+copilot plugin install staticbox@staticbox
+```
+
+Open a Copilot session and ask it to open `https://example.com` in StaticBox. Approve the connection when your browser prompts you. To connect an existing box, sign in on the approval page.
 
 ### OpenCode
 
