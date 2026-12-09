@@ -97,13 +97,7 @@ Approve the connection when Goose opens your browser. You can [start a seven-day
 2. In Agent Canvas, open **Customize > MCP Servers > Add custom server**. Choose **SHTTP**, name the server `staticbox`, and enter `https://staticbox.co/mcp`. Set **Authentication** to **Bearer token** and paste your StaticBox key into **API Key**.
 3. Select **Test connection** and save the server. Start a new conversation and ask “Use StaticBox to open https://example.com and tell me the page title.”
 
-To install the reusable skill in Agent Canvas, run this in a conversation and start a new conversation when prompted.
-
-```text
-/add-skill https://github.com/staticbox-co/staticbox/tree/main/skills/staticbox
-```
-
-The public repository also loads as an [Agent Plugins package](https://docs.openhands.dev/overview/agent-plugins) in OpenHands SDK 1.49.2 and later.
+To add the bundled skill, open **Customize > Plugins > Add plugin** on a local backend. Enter `https://github.com/staticbox-co/staticbox` as the source and select **Install**. The same repository loads as an [Agent Plugins package](https://docs.openhands.dev/overview/agent-plugins) in OpenHands SDK 1.49.2 and later.
 
 ### OpenCode
 
