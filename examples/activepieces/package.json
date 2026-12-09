@@ -1,0 +1,27 @@
+{
+  "name": "@staticbox-co/activepieces",
+  "version": "0.1.0",
+  "description": "Check a staging page from an Activepieces flow using StaticBox.",
+  "license": "MIT",
+  "type": "commonjs",
+  "main": "./dist/index.js",
+  "files": [
+    "dist/index.js"
+  ],
+  "scripts": {
+    "build": "tsc --noEmit && esbuild src/index.ts --bundle --platform=node --format=cjs --target=node20 --keep-names --outfile=dist/index.js",
+    "prepack": "npm run build"
+  },
+  "devDependencies": {
+    "@activepieces/pieces-framework": "0.32.0",
+    "@types/node": "22.19.11",
+    "esbuild": "0.28.1",
+    "typescript": "5.5.4",
+    "@activepieces/shared": "0.95.1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/staticbox-co/staticbox.git",
+    "directory": "examples/activepieces"
+  }
+}
