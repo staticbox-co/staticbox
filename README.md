@@ -1,5 +1,7 @@
 # StaticBox
 
+[![AllMCPs Verified](https://allmcps.com/api/badge/staticbox)](https://allmcps.com/mcp/staticbox?verify=1503435d-047d-46f1-b9f2-5d05fa44bbb4)
+
 A real Chrome for your AI agent, on a fixed US home IP. It stays signed in to your accounts, opens the sites that turn away cloud servers and headless browsers, and you can watch it work live.
 
 ![StaticBox](assets/og.png)
