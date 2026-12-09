@@ -22,7 +22,7 @@
   },
   "main": "./extension.js",
   "activationEvents": [
-    "onMcpServerDefinitionProvider:staticbox.browser"
+    "onStartupFinished"
   ],
   "contributes": {
     "mcpServerDefinitionProviders": [
