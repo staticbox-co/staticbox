@@ -57,7 +57,7 @@ In OpenCode 1, add this to your project's `opencode.json`, keeping any existing 
 }
 ```
 
-Choose your existing box on the approval page or start a seven-day trial. In OpenCode, try “Use StaticBox to open https://example.com and tell me the page title.” Reconnect to the same Chrome when you check your staging app in a later session.
+Choose your existing box on the approval page or start a seven-day trial. You can also [open your trial in a browser first](https://staticbox.co/start?ref=opencode_guide) and connect that same box. In OpenCode, try “Use StaticBox to open https://example.com and tell me the page title.”
 
 ## Tools
 
