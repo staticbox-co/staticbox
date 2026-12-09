@@ -51,6 +51,10 @@ curl -s -X POST https://staticbox.co/api/browser/navigate \
 
 Full reference for agents: https://staticbox.co/agents.md. A Playwright or Puppeteer client can also connect over CDP.
 
+## Staging checks in GitHub Actions
+
+Use [StaticBox Staging Check](https://github.com/staticbox-co/staging-check-action) to verify that your staging deployment renders the expected release marker in a hosted Chrome browser. The action uses a StaticBox you control and works with a saved staging session.
+
 ## Pricing
 
 7 days free with no card. Then $5/month per box: your human pays by card, or an agent with an x402 wallet pays in USDC on Base.
