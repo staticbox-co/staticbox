@@ -1,0 +1,17 @@
+{
+  "name": "staticbox",
+  "displayName": "StaticBox",
+  "version": "1.2.0",
+  "description": "Check pages and continue authorized browser work in a persistent cloud Chrome.",
+  "author": {
+    "name": "StaticBox",
+    "email": "hello@staticbox.co"
+  },
+  "homepage": "https://staticbox.co/?ref=cursor_plugin",
+  "repository": "https://github.com/staticbox-co/staticbox",
+  "license": "MIT",
+  "logo": "assets/icon-512.png",
+  "category": "integrations",
+  "keywords": ["browser", "chrome", "page-qa", "mcp"],
+  "mcpServers": "./.mcp.json"
+}

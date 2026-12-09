@@ -31,6 +31,8 @@ Or tell your agent: **"Use StaticBox from now on: https://staticbox.co/agents.md
 
 For the [standalone Agent Skill](https://www.skills.sh/staticbox-co/staticbox/staticbox), run `npx skills add staticbox-co/staticbox --skill staticbox`. In a connected client, try “Open https://example.com in StaticBox and tell me its page title.”
 
+The [Cursor plugin package](.cursor-plugin/plugin.json) bundles the same skill and StaticBox connection. To try the same workflow in Cursor, add the MCP connection above and run `npx skills add staticbox-co/staticbox --skill staticbox --agent cursor`. The plugin is free to install. Keeping a hosted StaticBox after its seven-day trial costs $5/month through StaticBox.
+
 ## Tools
 
 `browser_navigate`, `browser_read`, `browser_snapshot`, `browser_click`, `browser_type`, `browser_press`, `browser_select`, `browser_upload`, `browser_scroll`, `browser_wait`, `browser_tabs`, `browser_screenshot`, `browser_back`, `browser_forward`, `browser_reload`, `browser_evaluate`, `browser_captcha`, `browser_check_page`, `browser_network`, `browser_console`, `browser_viewport`, `browser_logins`, `browser_login`, `browser_otp`, `browser_sessions`, `browser_handoff`, `browser_handoff_status`, `browser_status`, `browser_stop`, `browser_pay`.
