@@ -20,6 +20,7 @@ The MCP server is `https://staticbox.co/mcp` (Streamable HTTP). With no key, you
 | Claude Code plugin (skill + MCP) | `/plugin marketplace add staticbox-co/staticbox` then `/plugin install staticbox@staticbox` |
 | Claude.ai, Claude Desktop | Settings, Connectors, Add custom connector: `https://staticbox.co/mcp` |
 | Codex | `codex mcp add staticbox --url https://staticbox.co/mcp` |
+| Codex plugin (skill + MCP) | `codex plugin marketplace add staticbox-co/staticbox` then `codex plugin add staticbox@staticbox` |
 | Cursor | Add to `~/.cursor/mcp.json`: `{"mcpServers":{"staticbox":{"url":"https://staticbox.co/mcp"}}}` |
 | VS Code | `code --add-mcp '{"name":"staticbox","type":"http","url":"https://staticbox.co/mcp"}'` |
 | Gemini CLI | `gemini extensions install https://github.com/staticbox-co/staticbox` |
@@ -27,6 +28,8 @@ The MCP server is `https://staticbox.co/mcp` (Streamable HTTP). With no key, you
 | Any agent with a shell | `curl -fsSL https://staticbox.co/install.sh \| sh` installs the skill and a key for Claude Code, Codex and pi |
 
 Or tell your agent: **"Use StaticBox from now on: https://staticbox.co/agents.md"**. It gets a key in one call and keeps using it.
+
+For the [standalone Agent Skill](https://www.skills.sh/staticbox-co/staticbox/staticbox), run `npx skills add staticbox-co/staticbox --skill staticbox`. In a connected client, try “Open https://example.com in StaticBox and tell me its page title.”
 
 ## Tools
 
@@ -64,4 +67,4 @@ https://staticbox.co/check scores a visit the way bot detectors do. Send your ag
 - Terms: https://staticbox.co/terms
 - Support: hello@staticbox.co
 
-This repository holds the public setup files (MCP registry entry, Claude Code plugin, Agent Skill, Gemini CLI extension). The service runs at staticbox.co.
+This repository holds the public setup files for the MCP registry, Codex, Claude Code, Agent Skills, and Gemini CLI. The service runs at staticbox.co.

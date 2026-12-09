@@ -1,0 +1,20 @@
+{
+  "name": "staticbox",
+  "interface": {
+    "displayName": "StaticBox"
+  },
+  "plugins": [
+    {
+      "name": "staticbox",
+      "source": {
+        "source": "local",
+        "path": "./"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    }
+  ]
+}

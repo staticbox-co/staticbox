@@ -1,0 +1,34 @@
+{
+  "name": "staticbox",
+  "version": "1.1.0",
+  "description": "Use a persistent cloud Chrome for page QA and authorized signed-in workflows.",
+  "author": {
+    "name": "StaticBox",
+    "email": "hello@staticbox.co",
+    "url": "https://staticbox.co"
+  },
+  "homepage": "https://staticbox.co/?ref=codex_plugin",
+  "repository": "https://github.com/staticbox-co/staticbox",
+  "license": "MIT",
+  "keywords": ["browser", "chrome", "page-qa", "mcp"],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "StaticBox",
+    "shortDescription": "Check and revisit pages in persistent cloud Chrome",
+    "longDescription": "Inspect pages, capture screenshots, and continue signed-in browser work in your own StaticBox Chrome session. Use live handoff to complete an interactive sign-in and resume from the same page.",
+    "developerName": "StaticBox",
+    "category": "Developer Tools",
+    "capabilities": ["Interactive", "Read", "Write"],
+    "websiteURL": "https://staticbox.co/?ref=codex_plugin",
+    "supportURL": "https://staticbox.co/docs",
+    "privacyPolicyURL": "https://staticbox.co/privacy",
+    "termsOfServiceURL": "https://staticbox.co/terms",
+    "defaultPrompt": [
+      "Open https://example.com in StaticBox and tell me its page title.",
+      "Check my staging page in StaticBox for broken images and console errors."
+    ],
+    "composerIcon": "./assets/icon-400.png",
+    "logo": "./assets/icon-512.png"
+  }
+}
