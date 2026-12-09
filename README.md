@@ -27,6 +27,7 @@ The MCP server is `https://staticbox.co/mcp` (Streamable HTTP). With no key, you
 | OpenCode | [Connect StaticBox to OpenCode](#opencode) |
 | Mistral Vibe | [Connect StaticBox to the Vibe CLI](#mistral-vibe) |
 | Goose | [Connect StaticBox to the Goose CLI](#goose) |
+| OpenHands | [Connect StaticBox to Agent Canvas](#openhands) |
 | VS Code | [Install in VS Code](https://vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522staticbox%2522%252C%2522type%2522%253A%2522http%2522%252C%2522url%2522%253A%2522https%253A%252F%252Fstaticbox.co%252Fmcp%2522%257D) or [use the CLI](#vs-code) |
 | GitHub Copilot CLI | [Install the StaticBox plugin](#github-copilot-cli) |
 | Kiro | [Install in Kiro](https://kiro.dev/launch/mcp/add?name=staticbox&config=%7B%22url%22%3A%22https%3A%2F%2Fstaticbox.co%2Fmcp%22%2C%22disabled%22%3Afalse%2C%22autoApprove%22%3A%5B%5D%7D) or [add the StaticBox Power](#kiro) |
@@ -89,6 +90,20 @@ goose session
 ```
 
 Approve the connection when Goose opens your browser. You can [start a seven-day trial](https://staticbox.co/start?ref=goose) first and choose that box on the approval page. In Goose, try “Use StaticBox to open https://example.com and tell me the page title.”
+
+### OpenHands
+
+1. [Start a seven-day StaticBox trial](https://staticbox.co/start?ref=openhands), open **Connect**, and create an agent key.
+2. In Agent Canvas, open **Customize > MCP Servers > Add custom server**. Choose **SHTTP**, name the server `staticbox`, and enter `https://staticbox.co/mcp`. Set **Authentication** to **Bearer token** and paste your StaticBox key into **API Key**.
+3. Select **Test connection** and save the server. Start a new conversation and ask “Use StaticBox to open https://example.com and tell me the page title.”
+
+To install the reusable skill in Agent Canvas, run this in a conversation and start a new conversation when prompted.
+
+```text
+/add-skill https://github.com/staticbox-co/staticbox/tree/main/skills/staticbox
+```
+
+The public repository also loads as an [Agent Plugins package](https://docs.openhands.dev/overview/agent-plugins) in OpenHands SDK 1.49.2 and later.
 
 ### OpenCode
 
