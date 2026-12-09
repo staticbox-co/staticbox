@@ -1,0 +1,29 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "staticbox",
+  "version": "1.2.1",
+  "description": "Give your agent a real Chrome on a fixed US home IP that stays signed in between runs, opens the sites that turn away cloud and headless browsers, and can be watched or taken over live.",
+  "author": {
+    "name": "StaticBox",
+    "email": "hello@staticbox.co",
+    "url": "https://staticbox.co"
+  },
+  "homepage": "https://staticbox.co",
+  "repository": "https://github.com/staticbox-co/staticbox",
+  "license": "MIT",
+  "keywords": [
+    "browser",
+    "chrome",
+    "automation",
+    "mcp",
+    "web",
+    "residential-ip"
+  ],
+  "extensions": {
+    "com.github.awesome-copilot": {
+      "skills": [
+        "./skills/staticbox/"
+      ]
+    }
+  }
+}
