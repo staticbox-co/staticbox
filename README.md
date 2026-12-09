@@ -65,6 +65,8 @@ Choose your existing box on the approval page or start a seven-day trial. You ca
 
 ## REST API
 
+Import the [StaticBox Postman collection](examples/postman/staticbox.postman_collection.json) to start a trial, check the plan, and open an example page. The authenticated requests use a local Postman Vault secret named `staticbox-api-key`.
+
 ```bash
 # A box and a key, no sign-up
 curl -s -X POST https://staticbox.co/api/start

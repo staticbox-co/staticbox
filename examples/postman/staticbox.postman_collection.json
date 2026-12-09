@@ -1,0 +1,69 @@
+{
+  "info": {
+    "name": "StaticBox Browser API",
+    "description": "Run a browser check in a persistent Chrome session. Use Start a free trial if you need a new box. Save its returned api_key, or a key you already have, in your Postman Local Vault as staticbox-api-key. Then send the authenticated requests one at a time. Use the browser on pages you operate or are authorized to test. See https://staticbox.co/docs for the full API.",
+    "schema": "https://schema.postman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Check service health",
+      "request": {
+        "description": "Check whether the StaticBox service is reachable.",
+        "method": "GET",
+        "auth": { "type": "noauth" },
+        "url": "https://staticbox.co/healthz"
+      }
+    },
+    {
+      "name": "Start a free trial",
+      "request": {
+        "description": "Creates a new browser and returns its api_key. Add the key to your Postman Local Vault as staticbox-api-key and restrict the secret to staticbox.co. The trial lasts seven days without a card. Use a key from your existing box if you already have one.",
+        "method": "POST",
+        "auth": { "type": "noauth" },
+        "url": "https://staticbox.co/api/start?ref=postman_api"
+      }
+    },
+    {
+      "name": "Get my browser plan",
+      "request": {
+        "description": "Read the current plan and browser status for the connected box.",
+        "method": "GET",
+        "auth": {
+          "type": "bearer",
+          "bearer": [{ "key": "token", "value": "{{vault:staticbox-api-key}}", "type": "string" }]
+        },
+        "url": "https://staticbox.co/api/me"
+      }
+    },
+    {
+      "name": "Open Example Domain",
+      "request": {
+        "description": "Opens a public example in the connected Chrome browser and returns its title and final URL.",
+        "method": "POST",
+        "auth": {
+          "type": "bearer",
+          "bearer": [{ "key": "token", "value": "{{vault:staticbox-api-key}}", "type": "string" }]
+        },
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"url\": \"https://example.com/\",\n  \"snapshot\": false\n}",
+          "options": { "raw": { "language": "json" } }
+        },
+        "url": "https://staticbox.co/api/browser/navigate"
+      }
+    },
+    {
+      "name": "Stop my browser",
+      "request": {
+        "description": "Stops the running browser when your check is complete. The box keeps its saved profile and can start again on the next request.",
+        "method": "POST",
+        "auth": {
+          "type": "bearer",
+          "bearer": [{ "key": "token", "value": "{{vault:staticbox-api-key}}", "type": "string" }]
+        },
+        "url": "https://staticbox.co/api/browser/stop"
+      }
+    }
+  ]
+}
