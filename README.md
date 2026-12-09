@@ -12,6 +12,14 @@ A real Chrome for your AI agent, on a fixed US home IP. It stays signed in to yo
 - **You stay in the loop.** Watch live, take over for a step, then hand it back.
 - **One call to start.** No sign-up, card or email. 7 days free, then $5/month.
 
+## Try a workflow
+
+| Goal | Start here |
+| --- | --- |
+| Check a page from a coding agent | [Run a live example and connect your agent](https://staticbox.co/claude-code?ref=github_workflows#first-check) |
+| Pick up a browser tab in a new Playwright process | [Open a page and reconnect over CDP](examples/playwright/) |
+| Verify a staging deploy | [StaticBox Staging Check on GitHub Marketplace](https://github.com/marketplace/actions/staticbox-staging-check) |
+
 ## Connect
 
 The MCP server is `https://staticbox.co/mcp` (Streamable HTTP). With no key, your client opens a page where you approve it once. No email needed.
@@ -146,7 +154,7 @@ Full reference for agents: https://staticbox.co/agents.md. A Playwright or Puppe
 
 ## Staging checks in GitHub Actions
 
-Use [StaticBox Staging Check](https://github.com/staticbox-co/staging-check-action) to verify that your staging deployment renders the expected release marker in a hosted Chrome browser. The action uses a StaticBox you control and works with a saved staging session.
+Install [StaticBox Staging Check from GitHub Marketplace](https://github.com/marketplace/actions/staticbox-staging-check) to verify that your staging deployment renders the expected release marker in a hosted Chrome browser. The action uses a StaticBox you control and works with a saved staging session.
 
 ## Pricing
 
