@@ -22,6 +22,7 @@ The MCP server is `https://staticbox.co/mcp` (Streamable HTTP). With no key, you
 | Codex | `codex mcp add staticbox --url https://staticbox.co/mcp` |
 | Codex plugin (skill + MCP) | `codex plugin marketplace add staticbox-co/staticbox` then `codex plugin add staticbox@staticbox` |
 | Cursor | Add to `~/.cursor/mcp.json`: `{"mcpServers":{"staticbox":{"url":"https://staticbox.co/mcp"}}}` |
+| OpenCode | [Connect StaticBox to OpenCode](#opencode) |
 | VS Code | `code --add-mcp '{"name":"staticbox","type":"http","url":"https://staticbox.co/mcp"}'` |
 | Gemini CLI | `gemini extensions install https://github.com/staticbox-co/staticbox` |
 | ChatGPT (developer mode) | Add a connector with the URL `https://staticbox.co/mcp` |
@@ -32,6 +33,31 @@ Or tell your agent: **"Use StaticBox from now on: https://staticbox.co/agents.md
 For the [standalone Agent Skill](https://www.skills.sh/staticbox-co/staticbox/staticbox), run `npx skills add staticbox-co/staticbox --skill staticbox`. In a connected client, try “Open https://example.com in StaticBox and tell me its page title.”
 
 The [Cursor plugin package](.cursor-plugin/plugin.json) bundles the same skill and StaticBox connection. To try the same workflow in Cursor, add the MCP connection above and run `npx skills add staticbox-co/staticbox --skill staticbox --agent cursor`. The plugin is free to install. Keeping a hosted StaticBox after its seven-day trial costs $5/month through StaticBox.
+
+### OpenCode
+
+In an OpenCode 2 project, add the remote server and sign in through your browser.
+
+```sh
+opencode mcp add staticbox --url https://staticbox.co/mcp
+opencode mcp auth staticbox
+```
+
+In OpenCode 1, add this to your project's `opencode.json`, keeping any existing settings, then run `opencode mcp auth staticbox`.
+
+```json
+{
+  "mcp": {
+    "staticbox": {
+      "type": "remote",
+      "url": "https://staticbox.co/mcp",
+      "enabled": true
+    }
+  }
+}
+```
+
+Choose your existing box on the approval page or start a seven-day trial. You can also [open your trial in a browser first](https://staticbox.co/start?ref=opencode_guide) and connect that same box. In OpenCode, try “Use StaticBox to open https://example.com and tell me the page title.”
 
 ## Tools
 
