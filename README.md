@@ -61,6 +61,8 @@ code --add-mcp '{"name":"staticbox","type":"http","url":"https://staticbox.co/mc
 
 Start the server from the MCP server list and approve the connection in your browser.
 
+The [StaticBox VS Code extension](https://github.com/staticbox-co/staticbox/releases/tag/vscode-v0.1.0) adds the server and a **StaticBox: Start a Trial** command. Download the VSIX and use **Extensions: Install from VSIX**.
+
 ### GitHub Copilot CLI
 
 Install the plugin to add the StaticBox browser connector and skill.
