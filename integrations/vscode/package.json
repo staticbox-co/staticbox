@@ -1,0 +1,42 @@
+{
+  "name": "browser",
+  "displayName": "StaticBox",
+  "description": "Connect a persistent hosted Chrome to your coding agent over MCP.",
+  "version": "0.1.0",
+  "publisher": "staticbox",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.101.0"
+  },
+  "categories": ["AI", "Testing"],
+  "keywords": ["mcp", "browser", "chrome", "playwright", "testing"],
+  "icon": "icon.png",
+  "homepage": "https://staticbox.co/start?ref=vscode_extension",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/staticbox-co/staticbox.git",
+    "directory": "integrations/vscode"
+  },
+  "bugs": {
+    "url": "https://github.com/staticbox-co/staticbox/issues"
+  },
+  "main": "./extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "contributes": {
+    "mcpServerDefinitionProviders": [
+      {
+        "id": "staticbox.browser",
+        "label": "StaticBox"
+      }
+    ],
+    "commands": [
+      {
+        "command": "staticbox.startTrial",
+        "category": "StaticBox",
+        "title": "Start a Trial"
+      }
+    ]
+  }
+}
