@@ -11,4 +11,4 @@ The workflow calls `POST https://staticbox.co/api/browser/check_page` using the 
 
 The StaticBox trial is seven days. Keeping the browser costs $5/month. See the [StaticBox staging guide](https://staticbox.co/staging) for editor integration and deployment checks.
 
-The template uses node definitions from the [Flowise example workflows](https://github.com/FlowiseAI/Flowise/tree/flowise%403.1.4/packages/server/marketplaces/agentflowsv2), distributed under the [Flowise license](https://github.com/FlowiseAI/Flowise/blob/flowise%403.1.4/LICENSE.md).
+The template adapts node definitions from the [Flowise example workflows](https://github.com/FlowiseAI/Flowise/tree/flowise%403.1.4/packages/server/marketplaces/agentflowsv2). See the accompanying [Flowise license](FLOWISE-LICENSE.md).
