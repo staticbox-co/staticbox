@@ -2,7 +2,7 @@
 
 Open a deployed page in hosted Chrome after a release. The check passes when the page returns HTTP 2xx, stays on the configured hostname and renders the expected text.
 
-1. [Open the example and create a project key](https://staticbox.co/staging?ref=bitbucket_pipelines).
+1. In the [staging guide](https://staticbox.co/staging?ref=bitbucket_pipelines#pipeline), choose **Open pipeline setup**, then **Create pipeline key**.
 2. In Bitbucket, open **Repository settings** → **Pipelines** → **Repository variables** and add these variables.
 
    | Variable | Example |
