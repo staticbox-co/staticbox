@@ -23,6 +23,6 @@ The built-in page is titled **Staging example** and returns HTTP 200. [StaticBox
 
 ## Check your next deployment
 
-1. Ask the chat to run `staging_domain_setup` with the HTTPS origin of a staging site you control. Add the TXT record returned by the tool and wait for it to appear in public DNS.
+1. Ask the chat to run `staging_domain_setup` with the HTTPS origin of a staging site you control. Publish the returned TXT record in DNS or serve `value` as plain text at `file.url`. For a file, tell the chat to use `"verification":"file"` when calling `staging_check_page`.
 2. Ask the chat to run `staging_check_page` with the final HTTPS page URL. Choose a page that works in a signed-out browser.
 3. Review the status, failed assets, console errors, overflow, and screenshot before promoting the deployment.
