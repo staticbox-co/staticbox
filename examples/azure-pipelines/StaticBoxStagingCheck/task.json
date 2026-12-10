@@ -1,0 +1,52 @@
+{
+  "id": "8901c14c-5f80-4df5-b437-4d952596f36a",
+  "name": "StaticBoxStagingCheck",
+  "friendlyName": "StaticBox Staging Check",
+  "description": "Open a staging page in hosted Chrome and verify its visible release marker.",
+  "author": "StaticBox",
+  "category": "Test",
+  "visibility": [
+    "Build",
+    "Release"
+  ],
+  "runsOn": [
+    "Agent"
+  ],
+  "version": {
+    "Major": 1,
+    "Minor": 0,
+    "Patch": 0
+  },
+  "instanceNameFormat": "Check staging with StaticBox",
+  "inputs": [
+    {
+      "name": "allowedHost",
+      "type": "string",
+      "label": "Allowed hostname",
+      "required": true,
+      "helpMarkDown": "Exact hostname of the application you deploy."
+    },
+    {
+      "name": "pageUrl",
+      "type": "string",
+      "label": "Staging page URL",
+      "required": true,
+      "helpMarkDown": "HTTPS address to open after the deployment."
+    },
+    {
+      "name": "expectedText",
+      "type": "string",
+      "label": "Expected text",
+      "required": true,
+      "helpMarkDown": "Case-sensitive marker displayed by the expected release."
+    }
+  ],
+  "execution": {
+    "Node24": {
+      "target": "index.cjs"
+    },
+    "Node20_1": {
+      "target": "index.cjs"
+    }
+  }
+}

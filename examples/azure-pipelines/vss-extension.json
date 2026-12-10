@@ -1,0 +1,63 @@
+{
+  "manifestVersion": 1,
+  "id": "staging-check",
+  "name": "StaticBox Staging Check",
+  "version": "1.0.0",
+  "publisher": "staticbox",
+  "public": false,
+  "targets": [
+    {
+      "id": "Microsoft.VisualStudio.Services"
+    }
+  ],
+  "description": "Use hosted Chrome to check the release marker on your staging page after deployment.",
+  "categories": [
+    "Azure Pipelines"
+  ],
+  "tags": [
+    "Testing",
+    "Chrome",
+    "Staging",
+    "Smoke testing"
+  ],
+  "icons": {
+    "default": "icon.png"
+  },
+  "content": {
+    "details": {
+      "path": "README.md"
+    }
+  },
+  "repository": {
+    "type": "git",
+    "uri": "https://github.com/staticbox-co/staticbox"
+  },
+  "links": {
+    "getstarted": {
+      "uri": "https://staticbox.co/staging?ref=azure_pipelines#pipeline"
+    },
+    "support": {
+      "uri": "https://github.com/staticbox-co/staticbox/issues"
+    }
+  },
+  "files": [
+    {
+      "path": "StaticBoxStagingCheck"
+    },
+    {
+      "path": "LICENSE"
+    }
+  ],
+  "contributions": [
+    {
+      "id": "staticbox-staging-check-task",
+      "type": "ms.vss-distributed-task.task",
+      "targets": [
+        "ms.vss-distributed-task.tasks"
+      ],
+      "properties": {
+        "name": "StaticBoxStagingCheck"
+      }
+    }
+  ]
+}
