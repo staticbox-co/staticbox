@@ -1,0 +1,34 @@
+name: Check Vercel preview
+on:
+  repository_dispatch:
+    types: [vercel.deployment.success]
+  workflow_dispatch:
+    inputs:
+      release_marker:
+        description: Full commit SHA visible on the preview page
+        required: true
+        type: string
+permissions: {}
+concurrency:
+  group: vercel-preview-browser-check
+  cancel-in-progress: true
+jobs:
+  check:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.client_payload.environment == 'preview' &&
+       vars.STATICBOX_VERCEL_PROJECT_ID != '' &&
+       vars.STATICBOX_VERCEL_PREVIEW_BRANCH != '' &&
+       github.event.client_payload.project.id == vars.STATICBOX_VERCEL_PROJECT_ID &&
+       github.event.client_payload.git.ref == vars.STATICBOX_VERCEL_PREVIEW_BRANCH &&
+       github.event.client_payload.git.sha != '')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Verify the deployed release in Chrome
+        uses: staticbox-co/staging-check-action@4eecc6da325227bc28aa89ecad6582cb38ca96f1 # v1.0.2
+        with:
+          api_key: ${{ secrets.STATICBOX_API_KEY }}
+          allowed_host: ${{ vars.STATICBOX_STAGING_HOST }}
+          page_url: ${{ vars.STATICBOX_STAGING_URL }}
+          expected_text: ${{ inputs.release_marker || github.event.client_payload.git.sha }}
