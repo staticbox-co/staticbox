@@ -27,7 +27,7 @@ A real Chrome for your AI agent, on a fixed US home IP. It stays signed in to yo
 | Open a page or check a deployment in n8n | [Install the StaticBox community node](integrations/n8n/) |
 | Check a deployment and reuse its tabs from Hermes Agent | [Install the StaticBox plugin](integrations/hermes/) |
 | Verify a staging deploy | [StaticBox Staging Check on GitHub Marketplace](https://github.com/marketplace/actions/staticbox-staging-check) |
-| Check staging assets and layout | [StaticBox Staging Checks skill](./skills/staticbox-staging-checks/SKILL.md) |
+| Check staging assets and layout | [Install StaticBox Staging Checks from Skills.sh](https://skills.sh/staticbox-co/staticbox/staticbox-staging-checks) |
 
 ## Connect
 
