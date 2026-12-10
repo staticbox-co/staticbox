@@ -1,0 +1,13 @@
+identity:
+  name: check_page
+  author: staticbox-co
+  label:
+    en_US: Check staging page
+description:
+  human:
+    en_US: Return the HTTP status and counts of console errors, failed requests, and broken images on the configured staging page. Also report horizontal layout overflow.
+  llm: Check the configured staging page after a deployment and return browser diagnostics as JSON.
+parameters: []
+extra:
+  python:
+    source: tools/check_page.py
