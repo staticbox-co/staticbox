@@ -21,6 +21,7 @@ A real Chrome for your AI agent, on a fixed US home IP. It stays signed in to yo
 | Pick up a browser tab in a new Puppeteer process | [Reconnect with Puppeteer](examples/puppeteer/) |
 | Keep the same tabs across Playwright MCP sessions | [Connect Microsoft Playwright MCP to StaticBox](examples/playwright-mcp/) |
 | Check a deployed page from an Activepieces flow | [Install the StaticBox piece](examples/activepieces/) |
+| Smoke-test a deployment from a GitLab pipeline | [Add the StaticBox staging check](examples/gitlab/) |
 | Open a page or check a deployment in n8n | [Install the StaticBox community node](integrations/n8n/) |
 | Check a deployment and reuse its tabs from Hermes Agent | [Install the StaticBox plugin](integrations/hermes/) |
 | Verify a staging deploy | [StaticBox Staging Check on GitHub Marketplace](https://github.com/marketplace/actions/staticbox-staging-check) |
