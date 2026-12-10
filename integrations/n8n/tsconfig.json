@@ -1,0 +1,12 @@
+{
+	"compilerOptions": {
+		"strict": true,
+		"module": "commonjs",
+		"target": "es2022",
+		"resolveJsonModule": true,
+		"esModuleInterop": true,
+		"outDir": "dist",
+		"skipLibCheck": true
+	},
+	"include": ["credentials/**/*.ts", "nodes/**/*.ts"]
+}

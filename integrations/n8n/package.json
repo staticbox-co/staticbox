@@ -1,0 +1,51 @@
+{
+	"name": "n8n-nodes-staticbox",
+	"version": "0.1.0",
+	"description": "Open and check pages from n8n using a persistent StaticBox browser",
+	"license": "MIT",
+	"homepage": "https://github.com/staticbox-co/staticbox/tree/main/integrations/n8n",
+	"keywords": [
+		"n8n-community-node-package",
+		"browser-automation",
+		"staticbox"
+	],
+	"author": {
+		"name": "StaticBox",
+		"email": "hello@staticbox.co"
+	},
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/staticbox-co/staticbox.git",
+		"directory": "integrations/n8n"
+	},
+	"scripts": {
+		"build": "n8n-node build",
+		"lint": "n8n-node lint",
+		"test": "node --test",
+		"prepublishOnly": "npm run lint && npm run build && npm test"
+	},
+	"files": [
+		"dist"
+	],
+	"n8n": {
+		"n8nNodesApiVersion": 1,
+		"strict": true,
+		"credentials": [
+			"dist/credentials/StaticBoxApi.credentials.js"
+		],
+		"nodes": [
+			"dist/nodes/StaticBox/StaticBox.node.js"
+		]
+	},
+	"devDependencies": {
+		"@n8n/node-cli": "1.5.4",
+		"eslint": "9.39.4",
+		"n8n-workflow": "2.50.7",
+		"prettier": "3.8.3",
+		"typescript": "5.9.3",
+		"zod": "3.25.76"
+	},
+	"peerDependencies": {
+		"n8n-workflow": "*"
+	}
+}
