@@ -12,6 +12,20 @@ StaticBox keeps the tabs and sign-in state of a dedicated Chrome browser between
 
 Use the existing StaticBox connector when available. Its Streamable HTTP address is `https://staticbox.co/mcp`. If the client requests OAuth, share the approval prompt so the user can connect their box. For a new account, share the [StaticBox setup page](https://staticbox.co/?ref=agent_skill).
 
+### Start a trial with a sample check
+
+If the user asks to try StaticBox and has no box yet, this request creates a trial and opens Example Domain in it:
+
+```bash
+curl --fail-with-body -sS --max-time 90 \
+  'https://staticbox.co/api/start?ref=agent_skill' \
+  -H 'Content-Type: application/json' --data '{"example":true}'
+```
+
+Report `example.title` and `example.status`, and include `say_to_human` in the private reply so the user can open the same tab. Store `api_key` in a private credential store. If the response contains `example_unavailable`, keep the new box and use its key for the next check.
+
+### Use an existing key
+
 For a shell-based workflow with an existing `STATICBOX_KEY` in the environment, send it only in the Authorization header to `staticbox.co`.
 
 ```bash
