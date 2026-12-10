@@ -9,7 +9,7 @@ metadata:
 
 # StaticBox Staging Checks
 
-Use the StaticBox Staging Checks MCP server at `https://staticbox.co/staging/mcp`. If the tools are unavailable, open the [connection guide](https://staticbox.co/staging?ref=clawhub_staging_skill) for the editor install links and OAuth setup.
+Use the StaticBox Staging Checks MCP server at `https://staticbox.co/staging/mcp`. If the tools are unavailable, open the [connection guide](https://staticbox.co/staging?ref=staging_skill) for the editor install links and OAuth setup.
 
 ## Run a check
 
