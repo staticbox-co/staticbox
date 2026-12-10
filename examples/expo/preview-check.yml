@@ -1,0 +1,26 @@
+name: Check Expo web preview in Chrome
+
+on:
+  push:
+    branches: [staging]
+
+jobs:
+  deploy_preview:
+    type: deploy
+    environment: preview
+    env:
+      EXPO_PUBLIC_RELEASE_SHA: ${{ github.sha }}
+    params:
+      prod: false
+
+  check_preview:
+    needs: [deploy_preview]
+    environment: preview
+    env:
+      EXPO_PREVIEW_URL: ${{ needs.deploy_preview.outputs.deploy_deployment_url }}
+      EXPO_PREVIEW_SUBDOMAIN: replace-with-your-expo-preview-subdomain
+      STATICBOX_EXPECTED_SHA: ${{ github.sha }}
+    steps:
+      - uses: eas/checkout
+      - name: Verify the release SHA in Chrome
+        run: node scripts/check-expo-preview.mjs
