@@ -34,6 +34,7 @@ A real Chrome for your AI agent, on a fixed US home IP. It stays signed in to yo
 | Check the new commit on a Vercel preview | [Add the Vercel preview workflow](examples/vercel/) |
 | Confirm a release marker from a Windmill flow | [Add the Windmill release check](examples/windmill/) |
 | Check the deployed commit on an Expo Hosting preview | [Add the Expo preview workflow](examples/expo/) |
+| Report a staging smoke check in Jenkins | [Add the Jenkins staging check](examples/jenkins/) |
 | Open a page or check a deployment in n8n | [Install the StaticBox community node](integrations/n8n/) |
 | Check a deployment and reuse its tabs from Hermes Agent | [Install the StaticBox plugin](integrations/hermes/) |
 | Verify a staging deploy | [StaticBox Staging Check on GitHub Marketplace](https://github.com/marketplace/actions/staticbox-staging-check) |

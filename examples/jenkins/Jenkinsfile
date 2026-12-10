@@ -1,0 +1,35 @@
+pipeline {
+    agent any
+
+    options {
+        disableConcurrentBuilds()
+        timeout(time: 3, unit: 'MINUTES')
+    }
+
+    parameters {
+        string(name: 'STAGING_URL', defaultValue: '', description: 'Final HTTPS page URL on the configured staging host')
+        string(name: 'RELEASE_MARKER', defaultValue: '', description: 'Visible release marker, such as the full deployed commit SHA')
+    }
+
+    environment {
+        STATICBOX_STAGING_HOST = 'staging.example.com'
+    }
+
+    stages {
+        stage('Check staging in Chrome') {
+            steps {
+                dir('staticbox-results') {
+                    deleteDir()
+                }
+                withCredentials([string(credentialsId: 'staticbox-api-key', variable: 'STATICBOX_API_KEY')]) {
+                    sh 'node scripts/check-release.mjs'
+                }
+            }
+            post {
+                always {
+                    junit testResults: 'staticbox-results/junit.xml', allowEmptyResults: true
+                }
+            }
+        }
+    }
+}
