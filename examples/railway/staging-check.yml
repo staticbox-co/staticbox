@@ -1,0 +1,28 @@
+name: Check Railway staging
+on:
+  deployment_status:
+  workflow_dispatch:
+    inputs:
+      release_marker:
+        description: Commit SHA visible on the staging page
+        required: true
+        type: string
+permissions: {}
+concurrency:
+  group: railway-staging-browser-check
+jobs:
+  check:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.deployment_status.state == 'success' &&
+       github.event.deployment.environment == (vars.RAILWAY_STAGING_ENVIRONMENT || 'staging'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Verify the deployed release in Chrome
+        uses: staticbox-co/staging-check-action@4eecc6da325227bc28aa89ecad6582cb38ca96f1 # v1.0.2
+        with:
+          api_key: ${{ secrets.STATICBOX_API_KEY }}
+          allowed_host: ${{ vars.STATICBOX_STAGING_HOST }}
+          page_url: ${{ vars.STATICBOX_STAGING_URL }}
+          expected_text: ${{ inputs.release_marker || github.event.deployment.sha }}
