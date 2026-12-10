@@ -1,4 +1,4 @@
-version: 0.1.0
+version: 0.1.1
 type: plugin
 author: staticbox-co
 name: staticbox
@@ -6,6 +6,8 @@ label:
   en_US: StaticBox
 description:
   en_US: Check a staging page in a browser and send the result to your Dify workflow.
+tags:
+  - utilities
 icon: icon.png
 resource:
   memory: 268435456
