@@ -1,0 +1,78 @@
+.staticbox-staging-check:
+  stage: test
+  image: python:3.12-slim
+  timeout: 2 minutes
+  script:
+    - |
+      python3 - <<'PY'
+      import http.client
+      import json
+      import os
+      from urllib.parse import urlsplit
+      from xml.etree import ElementTree as ET
+
+
+      def check_page():
+          key = os.environ.get("STATICBOX_API_KEY", "").strip()
+          if not key:
+              return "Set STATICBOX_API_KEY as a masked GitLab CI/CD variable."
+
+          url = os.environ.get("STATICBOX_TARGET_URL", "").strip()
+          try:
+              target = urlsplit(url)
+          except ValueError:
+              return "Set STATICBOX_TARGET_URL to a full HTTP or HTTPS URL."
+          if target.scheme not in ("http", "https") or not target.hostname or target.username is not None:
+              return "Set STATICBOX_TARGET_URL to a full HTTP or HTTPS URL without embedded credentials."
+
+          try:
+              expected_status = int(os.environ.get("STATICBOX_EXPECTED_STATUS", "200"))
+          except ValueError:
+              return "Set STATICBOX_EXPECTED_STATUS to an HTTP status from 200 to 599."
+          if not 200 <= expected_status <= 599:
+              return "Set STATICBOX_EXPECTED_STATUS to an HTTP status from 200 to 599."
+
+          connection = http.client.HTTPSConnection("staticbox.co", timeout=90)
+          try:
+              connection.request(
+                  "POST",
+                  "/api/browser/check_page",
+                  body=json.dumps({"url": url}),
+                  headers={"Authorization": "Bearer " + key, "Content-Type": "application/json"},
+              )
+              response = connection.getresponse()
+              if response.status == 401:
+                  return "StaticBox rejected the API key. Check the masked GitLab variable."
+              if response.status == 402:
+                  return "The StaticBox trial ended. Open the box dashboard to manage billing."
+              if response.status != 200:
+                  return f"StaticBox API returned HTTP {response.status}."
+              result = json.loads(response.read())
+          except (OSError, ValueError, http.client.HTTPException):
+              return "StaticBox did not return a valid page result."
+          finally:
+              connection.close()
+
+          if not isinstance(result, dict) or type(result.get("status")) is not int or not isinstance(result.get("title"), str):
+              return "StaticBox did not return a page status and title."
+          if result["status"] != expected_status:
+              return f"Page returned HTTP {result['status']}. Expected {expected_status}."
+          expected_title = os.environ.get("STATICBOX_EXPECTED_TITLE", "")
+          if expected_title and result["title"] != expected_title:
+              return "Page title differed from STATICBOX_EXPECTED_TITLE."
+          return None
+
+
+      failure = check_page()
+      suite = ET.Element("testsuite", name="StaticBox", tests="1", failures="1" if failure else "0")
+      case = ET.SubElement(suite, "testcase", classname="staticbox", name="Staging page check")
+      if failure:
+          ET.SubElement(case, "failure", message=failure).text = failure
+      ET.ElementTree(suite).write("staticbox-junit.xml", encoding="utf-8", xml_declaration=True)
+      print(failure or "StaticBox staging page check passed.")
+      raise SystemExit(1 if failure else 0)
+      PY
+  artifacts:
+    when: always
+    reports:
+      junit: staticbox-junit.xml
