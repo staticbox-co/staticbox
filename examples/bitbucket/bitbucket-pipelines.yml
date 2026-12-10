@@ -1,0 +1,40 @@
+image: node:22-bookworm
+
+pipelines:
+  custom:
+    staticbox-staging-check:
+      - step:
+          name: Check the staging release with StaticBox
+          clone:
+            enabled: false
+          script:
+            - |
+              set -eu
+              if [ -z "${STATICBOX_API_KEY:-}" ]; then
+                echo 'Set STATICBOX_API_KEY as a secured Bitbucket variable.' >&2
+                exit 1
+              fi
+
+              check_file="$(mktemp --suffix=.cjs)"
+              trap 'rm -f -- "$check_file"' EXIT
+              curl --fail --silent --show-error --location --proto '=https' \
+                --connect-timeout 10 --max-time 30 \
+                'https://raw.githubusercontent.com/staticbox-co/staging-check-action/4eecc6da325227bc28aa89ecad6582cb38ca96f1/index.js' \
+                --output "$check_file"
+              printf '%s  %s\n' 'ffb596b48b4d6dc63921824b9b81fc7cfeeb8cba5b826d5b5b87a13aad647ddf' "$check_file" |
+                sha256sum --check --status
+
+              node - "$check_file" <<'NODE'
+              const { checkPage } = require(process.argv[2]);
+              checkPage({
+                apiKey: process.env.STATICBOX_API_KEY,
+                allowedHost: process.env.STATICBOX_ALLOWED_HOST,
+                pageUrl: process.env.STATICBOX_PAGE_URL,
+                expectedText: process.env.STATICBOX_EXPECTED_TEXT,
+              }).then((status) => {
+                console.log('StaticBox found the release marker (HTTP ' + status + ').');
+              }).catch((error) => {
+                console.error('StaticBox staging check failed. ' + error.message);
+                process.exitCode = 1;
+              });
+              NODE
