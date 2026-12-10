@@ -1,0 +1,33 @@
+identity:
+  author: staticbox-co
+  name: staticbox
+  label:
+    en_US: StaticBox
+  description:
+    en_US: Browser smoke tests for staging pages.
+  icon: icon.png
+  tags:
+    - utilities
+credentials_for_provider:
+  api_key:
+    type: secret-input
+    required: true
+    label:
+      en_US: StaticBox browser API key
+    help:
+      en_US: Create a browser and copy its API key.
+    url: https://staticbox.co/start?ref=dify_marketplace
+  staging_url:
+    type: text-input
+    required: true
+    label:
+      en_US: Staging URL
+    help:
+      en_US: Enter the public HTTPS URL of a staging page you manage.
+    placeholder:
+      en_US: https://staging.example.com/
+tools:
+  - tools/check_page.yaml
+extra:
+  python:
+    source: provider/staticbox.py
