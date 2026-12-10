@@ -28,6 +28,7 @@ A real Chrome for your AI agent, on a fixed US home IP. It stays signed in to yo
 | Smoke-test a deployment from a GitLab pipeline | [Add the StaticBox staging check](examples/gitlab/) |
 | Smoke-test a deployment from CircleCI | [Add the StaticBox staging check](examples/circleci/) |
 | Smoke-test a deployment from Bitbucket Pipelines | [Add the StaticBox staging check](examples/bitbucket/) |
+| Verify the release marker on a Netlify Deploy Preview | [Add the Netlify build plugin](https://github.com/staticbox-co/staging-check-action/blob/main/NETLIFY.md) |
 | Smoke-test a deployment from Azure Pipelines | [Add the StaticBox staging check](examples/azure-pipelines/) |
 | Check the new commit after a Railway deploy | [Add the Railway staging workflow](examples/railway/) |
 | Open a page or check a deployment in n8n | [Install the StaticBox community node](integrations/n8n/) |
