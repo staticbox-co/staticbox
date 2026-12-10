@@ -2,7 +2,7 @@
 
 Open the deployed page in hosted Chrome and check for its release marker before the workflow promotes the build.
 
-1. Open the [live staging example](https://staticbox.co/staging?ref=circleci_orb) and select **Set up CI** to create a key. The trial lasts seven days. After that, a browser costs $5 per month.
+1. In the [staging guide](https://staticbox.co/staging?ref=circleci_orb#pipeline), choose **Open pipeline setup**, then **Create pipeline key**. The trial lasts seven days. After that, a browser costs $5 per month.
 2. Add the key as the CircleCI project or restricted context variable `STATICBOX_API_KEY`.
 3. Add the URL below to the organization's [URL orb allow list](https://circleci.com/docs/orbs/use/managing-url-orbs-allow-lists/).
 4. Add `staticbox/check` after your deploy step in a Linux job with Node.js 22, curl and coreutils. If you put it in a separate job, make that job require the deploy job.
