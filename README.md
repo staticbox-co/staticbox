@@ -20,6 +20,7 @@ A real Chrome for your AI agent, on a fixed US home IP. It stays signed in to yo
 | Pick up a browser tab in a new Playwright process | [Open a page and reconnect over CDP](examples/playwright/) |
 | Keep the same tabs across Playwright MCP sessions | [Connect Microsoft Playwright MCP to StaticBox](examples/playwright-mcp/) |
 | Check a deployed page from an Activepieces flow | [Install the StaticBox piece](examples/activepieces/) |
+| Open a page or check a deployment in n8n | [Install the StaticBox community node](integrations/n8n/) |
 | Verify a staging deploy | [StaticBox Staging Check on GitHub Marketplace](https://github.com/marketplace/actions/staticbox-staging-check) |
 
 ## Connect
