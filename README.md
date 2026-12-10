@@ -18,6 +18,7 @@ A real Chrome for your AI agent, on a fixed US home IP. It stays signed in to yo
 | --- | --- |
 | Check a page from a coding agent | [Run a live example and connect your agent](https://staticbox.co/claude-code?ref=github_workflows#first-check) |
 | Pick up a browser tab in a new Playwright process | [Open a page and reconnect over CDP](examples/playwright/) |
+| Pick up a browser tab in a new Puppeteer process | [Reconnect with Puppeteer](examples/puppeteer/) |
 | Keep the same tabs across Playwright MCP sessions | [Connect Microsoft Playwright MCP to StaticBox](examples/playwright-mcp/) |
 | Check a deployed page from an Activepieces flow | [Install the StaticBox piece](examples/activepieces/) |
 | Open a page or check a deployment in n8n | [Install the StaticBox community node](integrations/n8n/) |
