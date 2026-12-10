@@ -27,6 +27,7 @@ A real Chrome for your AI agent, on a fixed US home IP. It stays signed in to yo
 | Check a staging deployment from an Open WebUI chat | [Connect StaticBox Staging Checks](integrations/open-webui/) |
 | Smoke-test a deployment from a GitLab pipeline | [Add the StaticBox staging check](examples/gitlab/) |
 | Smoke-test a deployment from CircleCI | [Add the StaticBox staging check](examples/circleci/) |
+| Smoke-test a deployment from Bitbucket Pipelines | [Add the StaticBox staging check](examples/bitbucket/) |
 | Check the new commit after a Railway deploy | [Add the Railway staging workflow](examples/railway/) |
 | Open a page or check a deployment in n8n | [Install the StaticBox community node](integrations/n8n/) |
 | Check a deployment and reuse its tabs from Hermes Agent | [Install the StaticBox plugin](integrations/hermes/) |
