@@ -36,6 +36,7 @@ A real Chrome for your AI agent, on a fixed US home IP. It stays signed in to yo
 | Check the deployed commit on an Expo Hosting preview | [Add the Expo preview workflow](examples/expo/) |
 | Report a staging smoke check in Jenkins | [Add the Jenkins staging check](examples/jenkins/) |
 | Open a page or check a deployment in n8n | [Install the StaticBox community node](integrations/n8n/) |
+| Pause for a person and resume in the same Chrome tab | [Try a browser handoff](examples/handoff/) |
 | Check a deployment and reuse its tabs from Hermes Agent | [Install the StaticBox plugin](integrations/hermes/) |
 | Verify a staging deploy | [StaticBox Staging Check on GitHub Marketplace](https://github.com/marketplace/actions/staticbox-staging-check) |
 | Check staging assets and layout | [Install StaticBox Staging Checks from Skills.sh](https://skills.sh/staticbox-co/staticbox/staticbox-staging-checks) |
