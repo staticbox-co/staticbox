@@ -31,6 +31,7 @@ A real Chrome for your AI agent, on a fixed US home IP. It stays signed in to yo
 | Verify the release marker on a Netlify Deploy Preview | [Add the Netlify build plugin](https://github.com/staticbox-co/staging-check-action/blob/main/NETLIFY.md) |
 | Smoke-test a deployment from Azure Pipelines | [Add the StaticBox staging check](examples/azure-pipelines/) |
 | Check the new commit after a Railway deploy | [Add the Railway staging workflow](examples/railway/) |
+| Check the new commit on a Vercel preview | [Add the Vercel preview workflow](examples/vercel/) |
 | Open a page or check a deployment in n8n | [Install the StaticBox community node](integrations/n8n/) |
 | Check a deployment and reuse its tabs from Hermes Agent | [Install the StaticBox plugin](integrations/hermes/) |
 | Verify a staging deploy | [StaticBox Staging Check on GitHub Marketplace](https://github.com/marketplace/actions/staticbox-staging-check) |
