@@ -50,7 +50,7 @@ The MCP server is `https://staticbox.co/mcp` (Streamable HTTP). With no key, you
 
 | Client | Setup |
 |---|---|
-| Claude Code | `claude mcp add --transport http staticbox https://staticbox.co/mcp` |
+| Claude Code | `claude mcp add --scope user --transport http staticbox https://staticbox.co/mcp`, then in Claude Code type `/mcp`, pick staticbox, choose Authenticate |
 | Claude Code plugin (skill + MCP) | `/plugin marketplace add staticbox-co/staticbox` then `/plugin install staticbox@staticbox` |
 | Claude.ai, Claude Desktop | Settings, Connectors, Add custom connector: `https://staticbox.co/mcp` |
 | Codex | `codex mcp add staticbox --url https://staticbox.co/mcp` |
