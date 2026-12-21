@@ -5,6 +5,8 @@
 
 A real Chrome for your AI agent, on a fixed US home IP. It stays signed in to your accounts, opens the sites that turn away cloud servers and headless browsers, and you can watch it work live.
 
+**[Open the live demo](https://staticbox.co/demo?ref=github_readme)**: a real Chrome opens in a few seconds, no sign-up needed.
+
 ![StaticBox](assets/og.png)
 
 - **Real browser, home connection.** Google Chrome with a normal fingerprint on a US residential (ISP) IP that stays the same, so sites see one person at home.
@@ -192,7 +194,7 @@ https://staticbox.co/check scores a visit the way bot detectors do. Send your ag
 
 ## Links
 
-- Website: https://staticbox.co
+- Website: https://staticbox.co/demo?ref=github_readme
 - Glama MCP listing: https://glama.ai/mcp/connectors/co.staticbox/browser (browse tools and test online with [MCP Inspector](https://glama.ai/mcp/inspector))
 - Agent guide: https://staticbox.co/agents.md
 - llms.txt: https://staticbox.co/llms.txt
