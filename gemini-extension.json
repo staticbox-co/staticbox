@@ -1,7 +1,7 @@
 {
   "name": "staticbox",
   "version": "1.0.0",
-  "description": "A real Chrome on a fixed US home IP for your agent: stays signed in, opens sites that turn away cloud servers, watch it live.",
+  "description": "A hosted Chrome for your agent to test your own sites and accounts: stays signed in, you approve each connection and watch it live.",
   "mcpServers": {
     "staticbox": { "httpUrl": "https://staticbox.co/mcp" }
   },
