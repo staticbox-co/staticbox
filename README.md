@@ -3,17 +3,29 @@
 [![AllMCPs Verified](https://allmcps.com/api/badge/staticbox)](https://allmcps.com/mcp/staticbox?verify=1503435d-047d-46f1-b9f2-5d05fa44bbb4)
 [![Glama MCP](https://img.shields.io/badge/Glama-MCP%20Listing-2563eb)](https://glama.ai/mcp/connectors/co.staticbox/browser)
 
-A real Chrome for your AI agent, on a fixed US home IP. It stays signed in to your accounts, opens the sites that turn away cloud servers and headless browsers, and you can watch it work live.
+A real Chrome for your AI agent to test your own sites and work in accounts you are allowed to use. It stays signed in, runs on a fixed US home (ISP) IP, and you can watch it live or take over at any time.
 
 **[Open the live demo](https://staticbox.co/demo?ref=github_readme)**: a real Chrome opens in a few seconds, no sign-up needed.
 
 ![StaticBox](assets/og.png)
 
-- **Real browser, home connection.** Google Chrome with a normal fingerprint on a US residential (ISP) IP that stays the same, so sites see one person at home.
+- **Real browser, fixed address.** Desktop Google Chrome on a US home (ISP) IP that stays the same, so your staging allowlists and account security settings see one consistent browser.
 - **Stays signed in.** Cookies, saved passwords and 2FA codes live in the box. Your agent signs in with them without ever seeing a password.
 - **Always there.** The box sleeps when idle and wakes with the same tabs, cookies and IP.
 - **You stay in the loop.** Watch live, take over for a step, then hand it back.
-- **One call to start.** No sign-up, card or email. 7 days free, then $5/month.
+- **One call to start.** Try it as a 5-minute guest with no sign-up. Add your email for 7 days free, then $5/month.
+
+## Authorized use and safeguards
+
+StaticBox is for sites you own, your staging and preview deployments, and accounts you are allowed to use. The [Terms](https://staticbox.co/terms) require this, and boxes used for abuse may be suspended.
+
+- **You approve every client.** An MCP client connects only after you approve it on a StaticBox page in your own browser (OAuth with PKCE). Each connection gets its own key.
+- **Agents never see your passwords.** Saved passwords and 2FA secrets are encrypted with AES-256-GCM. The agent asks the box to sign in, and the box fills the site's form itself. The API cannot read a saved password back.
+- **A person stays in the loop.** Watch the browser live from a laptop or phone and take over any step. For steps a person should do, such as a payment, a consent screen or a puzzle, the agent sends a hand-off link with `browser_handoff`. Hand-off links open only the live view, expire within an hour and carry no account access.
+- **One box per person.** Every account gets its own browser profile and process. Cookies, history and saved passwords are never shared between boxes.
+- **Delete or cancel any time.** Delete saved logins from your box whenever you like, and cancel from Manage billing.
+
+Security details: https://staticbox.co/security. Report a problem: security@staticbox.co.
 
 ## Try a workflow
 
@@ -187,10 +199,6 @@ Install [StaticBox Staging Check from GitHub Marketplace](https://github.com/mar
 ## Pricing
 
 7 days free with no card. Then $5/month per box: your human pays by card, or an agent with an x402 wallet pays in USDC on Base.
-
-## See the difference
-
-https://staticbox.co/check scores a visit the way bot detectors do. Send your agent there on its own, then through StaticBox.
 
 ## Links
 

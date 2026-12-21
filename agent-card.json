@@ -51,18 +51,17 @@
     {
       "id": "staging-page-qa",
       "name": "Staging Page QA and Console Inspection",
-      "description": "Verify deployed web pages, inspect console errors, failed network requests, layout checks, and bot-detection fingerprints.",
+      "description": "Verify deployed web pages, inspect console errors, failed network requests, and layout checks.",
       "tags": [
         "qa",
         "staging",
         "testing",
         "console",
-        "network",
-        "bot-check"
+        "network"
       ],
       "examples": [
         "Run a StaticBox page check on https://staging.example.com and report console or network errors.",
-        "Open https://staticbox.co/check to compare browser fingerprint and bot score."
+        "Open https://staging.example.com, sign in with the saved test account, and screenshot the dashboard."
       ]
     },
     {
