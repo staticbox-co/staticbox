@@ -1,0 +1,83 @@
+{
+  "protocolVersion": "1.0.0",
+  "name": "StaticBox",
+  "description": "Always-on persistent desktop Chrome on a fixed US residential ISP IP for AI agents and staging QA. Stays signed in across runs via Remote MCP, REST API, Agent Skill, and Playwright CDP.",
+  "url": "https://staticbox.co/mcp",
+  "version": "1.0.2",
+  "documentationUrl": "https://staticbox.co/docs",
+  "iconUrl": "https://staticbox.co/static/img/icon-512.png",
+  "provider": {
+    "organization": "StaticBox",
+    "url": "https://staticbox.co"
+  },
+  "supportedInterfaces": [
+    {
+      "url": "https://staticbox.co/mcp",
+      "protocolBinding": "HTTP+JSON",
+      "protocolVersion": "1.0"
+    }
+  ],
+  "capabilities": {
+    "streaming": true,
+    "pushNotifications": false,
+    "stateTransitionHistory": false
+  },
+  "defaultInputModes": [
+    "application/json",
+    "text/plain"
+  ],
+  "defaultOutputModes": [
+    "application/json",
+    "text/plain"
+  ],
+  "skills": [
+    {
+      "id": "persistent-browser-navigation",
+      "name": "Persistent Residential Browser Navigation",
+      "description": "Open, read, interact with, and capture screenshots of public or authorized signed-in pages in a dedicated desktop Chrome session on a fixed US residential IP.",
+      "tags": [
+        "browser",
+        "chrome",
+        "residential-ip",
+        "mcp",
+        "cdp",
+        "playwright"
+      ],
+      "examples": [
+        "Open https://example.com in StaticBox and return the final URL, title, and visible text.",
+        "Navigate to our staging app in StaticBox and capture a desktop screenshot."
+      ]
+    },
+    {
+      "id": "staging-page-qa",
+      "name": "Staging Page QA and Console Inspection",
+      "description": "Verify deployed web pages, inspect console errors, failed network requests, layout checks, and bot-detection fingerprints.",
+      "tags": [
+        "qa",
+        "staging",
+        "testing",
+        "console",
+        "network",
+        "bot-check"
+      ],
+      "examples": [
+        "Run a StaticBox page check on https://staging.example.com and report console or network errors.",
+        "Open https://staticbox.co/check to compare browser fingerprint and bot score."
+      ]
+    },
+    {
+      "id": "live-browser-handoff",
+      "name": "Live Human-in-the-Loop Browser Handoff",
+      "description": "Generate a private live-view handoff link so the account owner can sign in or complete interactive verification while keeping credentials inside the browser.",
+      "tags": [
+        "handoff",
+        "authentication",
+        "session-persistence",
+        "live-view"
+      ],
+      "examples": [
+        "Start a browser handoff so the owner can sign in once, then resume the session."
+      ]
+    }
+  ]
+}
