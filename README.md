@@ -1,6 +1,7 @@
 # StaticBox
 
 [![AllMCPs Verified](https://allmcps.com/api/badge/staticbox)](https://allmcps.com/mcp/staticbox?verify=1503435d-047d-46f1-b9f2-5d05fa44bbb4)
+[![Glama MCP](https://img.shields.io/badge/Glama-MCP%20Listing-2563eb)](https://glama.ai/mcp/connectors/co.staticbox/browser)
 
 A real Chrome for your AI agent, on a fixed US home IP. It stays signed in to your accounts, opens the sites that turn away cloud servers and headless browsers, and you can watch it work live.
 
@@ -192,6 +193,7 @@ https://staticbox.co/check scores a visit the way bot detectors do. Send your ag
 ## Links
 
 - Website: https://staticbox.co
+- Glama MCP listing: https://glama.ai/mcp/connectors/co.staticbox/browser (browse tools and test online with [MCP Inspector](https://glama.ai/mcp/inspector))
 - Agent guide: https://staticbox.co/agents.md
 - llms.txt: https://staticbox.co/llms.txt
 - Security: https://staticbox.co/security
