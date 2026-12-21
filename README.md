@@ -23,6 +23,7 @@ StaticBox is for sites you own, your staging and preview deployments, and accoun
 - **Agents never see your passwords.** Saved passwords and 2FA secrets are encrypted with AES-256-GCM. The agent asks the box to sign in, and the box fills the site's form itself. The API cannot read a saved password back.
 - **A person stays in the loop.** Watch the browser live from a laptop or phone and take over any step. For steps a person should do, such as a payment, a consent screen or a puzzle, the agent sends a hand-off link with `browser_handoff`. Hand-off links open only the live view, expire within an hour and carry no account access.
 - **One box per person.** Every account gets its own browser profile and process. Cookies, history and saved passwords are never shared between boxes.
+- **Revoke access any time.** Each connected client is listed on your box's Connect agent page, with when it was last used. Revoke it and that connection ends right away: its access token stops working and its refresh token is rejected, so the client cannot reconnect without your approval.
 - **Delete or cancel any time.** Delete saved logins from your box whenever you like, and cancel from Manage billing.
 
 Security details: https://staticbox.co/security. Report a problem: security@staticbox.co.
