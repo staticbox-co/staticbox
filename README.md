@@ -1,5 +1,7 @@
 # StaticBox
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-staticbox-co-staticbox-d53b755c/badge.svg)](https://www.tensorblock.co/mcp/servers/github-staticbox-co-staticbox-d53b755c)
+
 [![AllMCPs Verified](https://allmcps.com/api/badge/staticbox)](https://allmcps.com/mcp/staticbox?verify=1503435d-047d-46f1-b9f2-5d05fa44bbb4)
 [![Glama MCP](https://img.shields.io/badge/Glama-MCP%20Listing-2563eb)](https://glama.ai/mcp/connectors/co.staticbox/browser)
 
