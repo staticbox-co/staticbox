@@ -233,6 +233,11 @@ Install [StaticBox Staging Check from GitHub Marketplace](https://github.com/mar
 
 7 days free with no card. Then $5/month per box: your human pays by card, or an agent with an x402 wallet pays in USDC on Base.
 
+- **Add a card during the trial:** $0 that day. The first $5 is charged when the 7 days end, then $5 every month until you cancel. The payment page shows the exact date before you save the card.
+- **Never add a card:** the box pauses when the trial ends and nothing is charged. Its cookies and saved logins stay, and it switches back on when you start the plan.
+
+To upgrade, [open your box](https://staticbox.co/box) and choose the **$5/month** button at the top.
+
 ## Links
 
 - Website: https://staticbox.co/demo?ref=github_readme
