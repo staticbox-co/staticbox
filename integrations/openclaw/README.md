@@ -6,15 +6,17 @@ Tested with OpenClaw 2026.12.17.
 
 ## Use StaticBox as OpenClaw's browser
 
-1. [Start a StaticBox trial](https://staticbox.co/start?ref=openclaw_guide) and add your email to keep the box free for seven days, or open your existing box. Open **Connect agent** (in the menu at the top right of a new box), then **Staging pipeline**. Choose **Create pipeline key** and copy the key.
+1. [Start a StaticBox trial](https://staticbox.co/start?ref=openclaw_guide) with **Start free**. A new box closes after five minutes unless you add your email: type it in the bar at the top of the box, choose **Send code**, enter the 6-digit code from the email and choose **Verify**. The bar then shows the date your free week ends. If you already have a box, open it instead.
 
-2. On the machine that runs the OpenClaw Gateway, add the key to `~/.openclaw/.env`:
+2. In the box, open the **☰** menu at the top right and choose **Connect agent**, then **Staging pipeline**. Choose **Create pipeline key** and copy the key.
+
+3. On the machine that runs the OpenClaw Gateway, add the key to `~/.openclaw/.env`:
 
    ```sh
    STATICBOX_KEY=sb_your_key
    ```
 
-3. Merge this into `~/.openclaw/openclaw.json`. If you already have a `tools.alsoAllow` list, add `"browser"` to it.
+4. Merge this into `~/.openclaw/openclaw.json`. If you already have a `tools.alsoAllow` list, add `"browser"` to it.
 
    ```json5
    {
@@ -35,7 +37,7 @@ Tested with OpenClaw 2026.12.17.
 
    Keep `attachOnly: true`. It gives a sleeping box time to wake up when OpenClaw connects.
 
-4. Restart the Gateway, then open a page:
+5. Restart the Gateway, then open a page:
 
    ```sh
    openclaw gateway restart
@@ -45,7 +47,7 @@ Tested with OpenClaw 2026.12.17.
 
    The snapshot lists the page text and a **Learn more** link.
 
-5. Ask your agent:
+6. Ask your agent:
 
    > Use the browser tool to open https://example.com and tell me the page title and where the Learn more link goes.
 
@@ -57,14 +59,18 @@ Your tabs and cookies stay in the box after `openclaw browser stop`, a Gateway r
 
 This route needs no API key. It adds StaticBox's own tools, including saved logins, 2FA codes and a link for handing a step to a person.
 
+First [start a StaticBox trial](https://staticbox.co/start?ref=openclaw_guide_mcp) and add your email as in step 1 above, or sign in to your existing box. Then run:
+
 ```sh
 openclaw mcp add staticbox --url https://staticbox.co/mcp --transport streamable-http --auth oauth
 openclaw mcp login staticbox
 ```
 
-Open the printed link and approve the connection. You can sign in to use your existing box or start a new one. Add your email to a new box within five minutes to keep it. When the page says **You're connected**, ask OpenClaw:
+Open the printed link in the same browser and choose **Use my box**. When the page says **You're connected**, ask OpenClaw:
 
 > Use StaticBox to open https://example.com and tell me the page title.
+
+If you chose **Start my box** on the approval page instead, that box closes after five minutes. To keep it, open https://staticbox.co in the same browser, choose **Open my box** and add your email in the bar at the top.
 
 If your browser is on a different machine from the Gateway, copy the full address of the page that did not load and finish with:
 
@@ -84,7 +90,7 @@ With both routes set up, the agent can pick either one. Name the one you want in
 
 ## Access and cost
 
-- The API key gives full control of your box. Keep it in `.env` and out of shared config files. You can revoke it under **Connect**.
+- The API key gives full control of your box. Keep it in `.env` and out of shared config files. You can revoke it under **Connect agent**.
 - Use StaticBox on sites you run and in accounts you are allowed to use.
 - StaticBox is free for seven days with no card. After that it costs $5 per month.
 
