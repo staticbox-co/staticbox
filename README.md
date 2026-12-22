@@ -212,7 +212,12 @@ Import the [StaticBox Postman collection](examples/postman/staticbox.postman_col
 # A box and a key, no sign-up
 curl -s -X POST https://staticbox.co/api/start
 
+# Save api_key from the reply. Reuse it: another start call creates a different, empty box
+mkdir -p ~/.config/staticbox
+(umask 077; echo 'sb_...' > ~/.config/staticbox/key)
+
 # Open a page and get an accessibility snapshot with refs to click and type into
+STATICBOX_KEY=$(cat ~/.config/staticbox/key)
 curl -s -X POST https://staticbox.co/api/browser/navigate \
   -H "Authorization: Bearer $STATICBOX_KEY" -H 'Content-Type: application/json' \
   -d '{"url":"https://example.com"}'
