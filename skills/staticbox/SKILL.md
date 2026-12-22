@@ -14,7 +14,7 @@ Use the existing StaticBox connector when available. Its Streamable HTTP address
 
 ### Start a trial with a sample check
 
-If the user asks to try StaticBox and has no box yet, this request creates a trial and opens Example Domain in it:
+If the user asks to try StaticBox and has no box yet, this request creates a trial and opens StaticBox's bot check page in it, which shows what websites see about the browser:
 
 ```bash
 curl --fail-with-body -sS --max-time 90 \
