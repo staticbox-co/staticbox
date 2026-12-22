@@ -56,6 +56,7 @@ Security details: https://staticbox.co/security. Report a problem: security@stat
 | Open a page or check a deployment in n8n | [Install the StaticBox community node](integrations/n8n/) |
 | Pause for a person and resume in the same Chrome tab | [Try a browser handoff](examples/handoff/) |
 | Check a deployment and reuse its tabs from Hermes Agent | [Install the StaticBox plugin](integrations/hermes/) |
+| Use StaticBox as OpenClaw's own browser | [Set up the OpenClaw browser profile](integrations/openclaw/) |
 | Verify a staging deploy | [StaticBox Staging Check on GitHub Marketplace](https://github.com/marketplace/actions/staticbox-staging-check) |
 | Check staging assets and layout | [Install StaticBox Staging Checks from Skills.sh](https://skills.sh/staticbox-co/staticbox/staticbox-staging-checks) |
 
@@ -76,6 +77,7 @@ The MCP server is `https://staticbox.co/mcp` (Streamable HTTP). With no key, you
 | Goose | [Connect StaticBox to the Goose CLI](#goose) |
 | OpenHands | [Connect StaticBox to Agent Canvas](#openhands) |
 | Hermes Agent | [Install the StaticBox plugin](integrations/hermes/) |
+| OpenClaw | [Use StaticBox as OpenClaw's browser](integrations/openclaw/), or run `openclaw mcp add staticbox --url https://staticbox.co/mcp --transport streamable-http --auth oauth` then `openclaw mcp login staticbox` |
 | OpenAmer | [Install the StaticBox plugin](https://github.com/staticbox-co/openamer-plugin-staticbox) |
 | VS Code | [Install in VS Code](https://vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522staticbox%2522%252C%2522type%2522%253A%2522http%2522%252C%2522url%2522%253A%2522https%253A%252F%252Fstaticbox.co%252Fmcp%2522%257D) or [use the CLI](#vs-code) |
 | GitHub Copilot CLI | [Install the StaticBox plugin](#github-copilot-cli) |
@@ -89,6 +91,29 @@ Or tell your agent: **"Use StaticBox from now on: https://staticbox.co/agents.md
 For the [standalone Agent Skill](https://www.skills.sh/staticbox-co/staticbox/staticbox), run `npx skills add staticbox-co/staticbox --skill staticbox`. In a connected client, try “Open https://example.com in StaticBox and tell me its page title.”
 
 The [Cursor plugin package](.cursor-plugin/plugin.json) bundles the same skill and StaticBox connection. To try the same workflow in Cursor, add the MCP connection above and run `npx skills add staticbox-co/staticbox --skill staticbox --agent cursor`. The plugin is free to install. Keeping a hosted StaticBox after its seven-day trial costs $5/month through StaticBox.
+
+### OpenClaw
+
+Add StaticBox to `~/.openclaw/openclaw.json` as a remote browser profile. OpenClaw's built-in `browser` tool then opens, reads and clicks pages in your StaticBox.
+
+```json5
+{
+  browser: {
+    defaultProfile: "staticbox",
+    profiles: {
+      staticbox: {
+        cdpUrl: "wss://staticbox.co/cdp?key=${STATICBOX_KEY}",
+        attachOnly: true,
+      },
+    },
+  },
+  tools: {
+    alsoAllow: ["browser"],
+  },
+}
+```
+
+The [OpenClaw guide](integrations/openclaw/) covers the key, a first check and the MCP connection.
 
 ### VS Code
 
