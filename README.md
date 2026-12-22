@@ -229,6 +229,10 @@ Full reference for agents: https://staticbox.co/agents.md. A Playwright or Puppe
 
 Install [StaticBox Staging Check from GitHub Marketplace](https://github.com/marketplace/actions/staticbox-staging-check) to verify that your staging deployment renders the expected release marker in a hosted Chrome browser. The action uses a StaticBox you control and works with a saved staging session.
 
+## Come back to your box
+
+On another phone or computer, open [staticbox.co/signin](https://staticbox.co/signin), enter the email you saved your box with, and type the 6-digit code we send you. The same box opens, with its pages and saved logins.
+
 ## Pricing
 
 7 days free with no card. Then $5/month per box: your human pays by card, or an agent with an x402 wallet pays in USDC on Base.
