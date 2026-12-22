@@ -2,11 +2,11 @@
 
 Give OpenClaw's built-in `browser` tool a hosted Chrome that keeps its tabs, cookies and sign-ins. OpenClaw connects to StaticBox as a [remote browser profile](https://docs.openclaw.ai/tools/browser/remote), so its own open, snapshot, click, type and screenshot actions run in your box.
 
-Requires OpenClaw 2026.12.17 or later.
+Tested with OpenClaw 2026.12.17.
 
 ## Use StaticBox as OpenClaw's browser
 
-1. [Start a StaticBox trial](https://staticbox.co/start?ref=openclaw_guide) and add your email to keep the box free for seven days, or open your existing box. Open **Connect** (in the menu at the top right of a new box), then **Staging pipeline**. Choose **Create pipeline key** and copy the key.
+1. [Start a StaticBox trial](https://staticbox.co/start?ref=openclaw_guide) and add your email to keep the box free for seven days, or open your existing box. Open **Connect agent** (in the menu at the top right of a new box), then **Staging pipeline**. Choose **Create pipeline key** and copy the key.
 
 2. On the machine that runs the OpenClaw Gateway, add the key to `~/.openclaw/.env`:
 
