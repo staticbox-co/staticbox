@@ -4,7 +4,7 @@ Add a smoke test that opens your deployment in StaticBox Chrome, checks the HTTP
 
 ## Try the first check
 
-1. Create a seven-day trial or open your existing box. Select **Connect**, then **Create the line to paste**. Copy the key starting with `sb_` from that line. [Start a StaticBox trial](https://staticbox.co/start?ref=gitlab_ci)
+1. Open [StaticBox pipeline setup](https://staticbox.co/staging?ref=gitlab_ci#pipeline), choose **Open pipeline setup**, then **Create pipeline key**. Add your email in the box to keep it for the free seven-day trial. After that, it's $5 per month per browser.
 2. In your GitLab project’s **Settings → CI/CD → Variables**, add the key as a masked variable called `STATICBOX_API_KEY`. Use a protected variable if the job runs only on protected branches or tags.
 3. Add this to `.gitlab-ci.yml`. The remote include uses GitLab 17.9 or later.
 
