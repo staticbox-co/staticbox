@@ -70,7 +70,7 @@ The MCP server is `https://staticbox.co/mcp` (Streamable HTTP). [Start your tria
 | Claude Code plugin (skill + MCP) | `/plugin marketplace add staticbox-co/staticbox` then `/plugin install staticbox@staticbox`. Type `/mcp`, pick staticbox and choose Authenticate to start a guest box. If an install from another marketplace stops at `Host key verification failed`, run `claude update` and install again. |
 | Claude.ai, Claude Desktop | Settings, Connectors, Add custom connector: `https://staticbox.co/mcp` |
 | Codex | `codex mcp add staticbox --url https://staticbox.co/mcp` |
-| Codex plugin (skill + MCP) | `codex plugin marketplace add staticbox-co/staticbox` then `codex plugin add staticbox@staticbox` |
+| Codex plugin (skill + MCP) | `codex plugin marketplace add staticbox-co/staticbox` then `codex plugin add staticbox@staticbox`. Run `codex mcp login staticbox` to sign in, then start a new Codex session |
 | Cursor | Add to `~/.cursor/mcp.json`: `{"mcpServers":{"staticbox":{"url":"https://staticbox.co/mcp"}}}` |
 | OpenCode | [Connect StaticBox to OpenCode](#opencode) |
 | Mistral Vibe | [Connect StaticBox to the Vibe CLI](#mistral-vibe) |
