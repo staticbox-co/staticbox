@@ -7,7 +7,7 @@
 
 A real Chrome for your AI agent to test your own sites and work in accounts you are allowed to use. It stays signed in, runs on a fixed US home (ISP) IP, and you can watch it live or take over at any time.
 
-**[Open the live demo](https://staticbox.co/demo?ref=github_readme)**: a real Chrome opens in a few seconds, no sign-up needed.
+**[Start a 7-day free trial](https://staticbox.co/start?ref=github_readme_trial)**: your box opens in a few seconds. Add your email in the bar at the top within five minutes to keep it. No card needed. Or [try the live demo](https://staticbox.co/demo?ref=github_readme) with a practice store.
 
 ![StaticBox](assets/og.png)
 
@@ -62,7 +62,7 @@ Security details: https://staticbox.co/security. Report a problem: security@stat
 
 ## Connect
 
-The MCP server is `https://staticbox.co/mcp` (Streamable HTTP). With no key, your client opens a page where you approve it once. No email needed.
+The MCP server is `https://staticbox.co/mcp` (Streamable HTTP). [Start your trial](https://staticbox.co/start?ref=github_readme_connect) and add your email first. Your client then opens an approval page: choose **Use my box**. If you choose **Start my box** there instead, the new box closes after five minutes unless you open https://staticbox.co in the same browser, choose **Open my box** and add your email.
 
 | Client | Setup |
 |---|---|
