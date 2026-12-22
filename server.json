@@ -3,8 +3,8 @@
   "name": "co.staticbox/browser",
   "title": "StaticBox",
   "description": "Hosted Chrome for AI agents to test your own sites. Stays signed in; you approve and watch live.",
-  "version": "1.0.3",
-  "websiteUrl": "https://staticbox.co",
+  "version": "1.0.4",
+  "websiteUrl": "https://staticbox.co/mcp?ref=mcp_registry",
   "repository": {
     "url": "https://github.com/staticbox-co/staticbox",
     "source": "github"
