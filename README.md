@@ -73,7 +73,8 @@ Claude and ChatGPT in the browser connect with a web address instead: follow the
 | Check a deployed page from an Activepieces flow | [Install the StaticBox piece](examples/activepieces/) |
 | Check a staging page from a Dify workflow | [Install the StaticBox tool](integrations/dify/staticbox/) |
 | Check a deployment from Flowise | [Import the StaticBox staging workflow](integrations/flowise/) |
-| Check a staging deployment from an Open WebUI chat | [Connect StaticBox Staging Checks](integrations/open-webui/) |
+| Give a model in Open WebUI its own browser | [Import the StaticBox Browser tool](integrations/open-webui/) |
+| Check a staging deployment from an Open WebUI chat | [Connect StaticBox Staging Checks](integrations/open-webui/#check-a-staging-deployment-in-open-webui) |
 | Smoke-test a deployment from a GitLab pipeline | [Add the StaticBox staging check](examples/gitlab/) |
 | Smoke-test a deployment from CircleCI | [Add the StaticBox staging check](examples/circleci/) |
 | Smoke-test a deployment from Bitbucket Pipelines | [Add the StaticBox staging check](examples/bitbucket/) |
