@@ -91,6 +91,7 @@ Claude and ChatGPT in the browser connect with a web address instead: follow the
 | Pause for a person and resume in the same Chrome tab | [Try a browser handoff](examples/handoff/) |
 | Give Hermes Agent a browser that stays signed in | [Install the StaticBox plugin](integrations/hermes/) |
 | Use StaticBox as OpenClaw's own browser | [Set up the OpenClaw browser profile](integrations/openclaw/) |
+| Give a Mastra agent a browser that stays signed in | [Connect AgentBrowser to StaticBox](integrations/mastra/) |
 | Verify a staging deploy | [StaticBox Staging Check on GitHub Marketplace](https://github.com/marketplace/actions/staticbox-staging-check) |
 | Check staging assets and layout | [Install StaticBox Staging Checks from Skills.sh](https://skills.sh/staticbox-co/staticbox/staticbox-staging-checks) |
 
