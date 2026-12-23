@@ -1,13 +1,14 @@
-version: 0.1.1
+version: 0.2.0
 type: plugin
 author: staticbox-co
 name: staticbox
 label:
   en_US: StaticBox
 description:
-  en_US: Check a staging page in a browser and send the result to your Dify workflow.
+  en_US: A real, always-on Chrome browser for your agents. Open and read pages, click, type, take screenshots, stay signed in to sites and check deployments. 7 days free, no card.
 tags:
   - utilities
+  - search
 icon: icon.png
 resource:
   memory: 268435456

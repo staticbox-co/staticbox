@@ -1,0 +1,13 @@
+identity:
+  name: screenshot
+  author: staticbox-co
+  label:
+    en_US: Take screenshot
+description:
+  human:
+    en_US: Return a picture of the open page as a file.
+  llm: Takes a picture of the current page and returns it as an image file.
+parameters: []
+extra:
+  python:
+    source: tools/screenshot.py

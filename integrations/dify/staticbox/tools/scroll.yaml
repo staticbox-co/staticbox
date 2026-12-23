@@ -1,0 +1,32 @@
+identity:
+  name: scroll
+  author: staticbox-co
+  label:
+    en_US: Scroll
+description:
+  human:
+    en_US: Scroll the open page and return what it shows.
+  llm: Scrolls the current page and returns what it shows, with new refs.
+parameters:
+  - name: pixels
+    type: number
+    required: false
+    default: 800
+    label:
+      en_US: Pixels
+    human_description:
+      en_US: How far to scroll down. A negative number scrolls up.
+    llm_description: How far to scroll down, 800 by default. A negative number scrolls up.
+    form: llm
+  - name: max_characters
+    type: number
+    required: false
+    default: 12000
+    label:
+      en_US: Maximum length
+    human_description:
+      en_US: How much page text to return at once. Lower it for models with a small context.
+    form: form
+extra:
+  python:
+    source: tools/scroll.py

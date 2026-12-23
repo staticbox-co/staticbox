@@ -1,0 +1,50 @@
+identity:
+  name: type_text
+  author: staticbox-co
+  label:
+    en_US: Type text
+description:
+  human:
+    en_US: Type into a field on the open page. Can press Enter afterwards.
+  llm: Types text into a field on the current page, replacing what is in it, and returns the page with new refs. Never use it for passwords.
+parameters:
+  - name: ref
+    type: string
+    required: true
+    label:
+      en_US: Ref
+    human_description:
+      en_US: The ref of the field from the last page result, such as e12.
+    llm_description: The ref of the field from the last page result, such as e12.
+    form: llm
+  - name: text
+    type: string
+    required: true
+    label:
+      en_US: Text
+    human_description:
+      en_US: The text to type.
+    llm_description: The text to type.
+    form: llm
+  - name: press_enter
+    type: boolean
+    required: false
+    default: false
+    label:
+      en_US: Press Enter
+    human_description:
+      en_US: Press Enter afterwards, for example to search.
+    llm_description: Set to true to press Enter afterwards, for example to search.
+    form: llm
+  - name: max_characters
+    type: number
+    required: false
+    default: 12000
+    label:
+      en_US: Maximum length
+    human_description:
+      en_US: How much page text to return at once. Lower it for models with a small context.
+    form: form
+extra:
+  python:
+    source: tools/type_text.py

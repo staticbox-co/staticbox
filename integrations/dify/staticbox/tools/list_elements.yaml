@@ -1,0 +1,22 @@
+identity:
+  name: list_elements
+  author: staticbox-co
+  label:
+    en_US: List page elements
+description:
+  human:
+    en_US: Return the open page again with a fresh ref for every link, button and field.
+  llm: Returns the current page again with fresh refs. Use it when a ref no longer works.
+parameters:
+  - name: max_characters
+    type: number
+    required: false
+    default: 12000
+    label:
+      en_US: Maximum length
+    human_description:
+      en_US: How much page text to return at once. Lower it for models with a small context.
+    form: form
+extra:
+  python:
+    source: tools/list_elements.py

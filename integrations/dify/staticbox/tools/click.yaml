@@ -1,0 +1,31 @@
+identity:
+  name: click
+  author: staticbox-co
+  label:
+    en_US: Click
+description:
+  human:
+    en_US: Click a link, button or field and return the page after the click.
+  llm: Clicks a link, button or field on the current page and returns the page after the click, with new refs.
+parameters:
+  - name: ref
+    type: string
+    required: true
+    label:
+      en_US: Ref
+    human_description:
+      en_US: The ref of the element from the last page result, such as e12.
+    llm_description: The ref of the element from the last page result, such as e12.
+    form: llm
+  - name: max_characters
+    type: number
+    required: false
+    default: 12000
+    label:
+      en_US: Maximum length
+    human_description:
+      en_US: How much page text to return at once. Lower it for models with a small context.
+    form: form
+extra:
+  python:
+    source: tools/click.py
