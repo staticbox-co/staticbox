@@ -4,29 +4,39 @@ identity:
   label:
     en_US: StaticBox
   description:
-    en_US: Browser smoke tests for staging pages.
+    en_US: A real Chrome browser for your agents and workflows. Open, read, click, type, take screenshots and check pages.
   icon: icon.png
   tags:
     - utilities
+    - search
 credentials_for_provider:
   api_key:
     type: secret-input
     required: true
     label:
       en_US: StaticBox browser API key
+    placeholder:
+      en_US: sb_...
     help:
-      en_US: Create a browser and copy its API key.
+      en_US: Start a free browser, no card needed. Then press Connect agent and copy the line it gives you.
     url: https://staticbox.co/start?ref=dify_marketplace
   staging_url:
     type: text-input
-    required: true
+    required: false
     label:
-      en_US: Staging URL
+      en_US: Staging URL (optional)
     help:
-      en_US: Enter the public HTTPS URL of a staging page you manage.
+      en_US: The page that Check page opens when a workflow gives it no address.
     placeholder:
       en_US: https://staging.example.com/
 tools:
+  - tools/open_page.yaml
+  - tools/read_page.yaml
+  - tools/list_elements.yaml
+  - tools/click.yaml
+  - tools/type_text.yaml
+  - tools/scroll.yaml
+  - tools/screenshot.yaml
   - tools/check_page.yaml
 extra:
   python:

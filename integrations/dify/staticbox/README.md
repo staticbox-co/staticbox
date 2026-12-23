@@ -1,13 +1,45 @@
 # StaticBox for Dify
 
-Run a browser smoke test after a deployment. The Check staging page tool reports the HTTP status, counts of console errors, failed requests, and broken images, and whether the page overflows horizontally.
+Give your Dify agents and workflows a real Chrome browser. It runs in the cloud on a fixed US home address, keeps its sign-ins between runs, and you can watch it live.
 
-1. In a self-hosted Dify workspace, open **Plugins → Install Plugin → Local Package** and upload the [StaticBox package](https://github.com/staticbox-co/staticbox/releases/download/dify-v0.1.1/staticbox-0.1.1.difypkg).
-2. [Create a StaticBox browser](https://staticbox.co/start?ref=dify_marketplace) and copy its browser API key.
-3. In Dify, open **Tools → StaticBox**. Enter the key and the public HTTPS URL of a staging page you manage. Use `https://example.com/` for a first run.
-4. In your workflow, add **StaticBox → Check staging page** after the deployment trigger. The tool checks the URL saved in the connection. Use a separate connection for each staging URL.
-5. Read the tool's JSON output. A healthy run normally has a status from 200 to 299, zero errors, and `layout_overflow` set to `false`.
+## Set up
 
-Dify needs outbound HTTPS access to `staticbox.co`. The staging page must be reachable from the StaticBox browser. Use a dedicated browser for staging checks if it shares access with other workflows.
+1. Install StaticBox from the Dify Marketplace.
+2. [Start a free browser](https://staticbox.co/start?ref=dify_marketplace) and enter your email to keep it for 7 days, no card needed. Without an email it stops after 5 minutes. After the 7 days it is $5 a month.
+3. In the browser, open the menu, choose **Connect agent**, press **Create the line to paste** and copy it.
+4. In Dify, open **Tools → StaticBox**, choose to authorize, and paste the line into **StaticBox browser API key**. The plugin finds the key in it.
 
-[Source code](https://github.com/staticbox-co/staticbox/tree/main/integrations/dify) · [StaticBox API guide](https://staticbox.co/agents.md) · [Privacy](https://staticbox.co/privacy)
+## Tools
+
+| Tool | What it does |
+| --- | --- |
+| Open page | Opens an address and returns the text, links, buttons and fields |
+| Read page | Returns the plain text of the open page |
+| List page elements | Returns the open page again with fresh refs |
+| Click | Clicks a link, button or field |
+| Type text | Types into a field and can press Enter |
+| Scroll | Scrolls the page |
+| Take screenshot | Returns a picture of the page as a file |
+| Check page | Returns the HTTP status, counts of console errors, failed requests and broken images, and whether the page is wider than the screen |
+
+**In an agent:** add the tools to an Agent app or an Agent node, then ask, for example: `Open https://news.ycombinator.com and give me the three top stories with their links.`
+
+**In a workflow:** add **Open page** and connect its text to an LLM node. **Check page** after a deployment returns JSON. A healthy page has a status from 200 to 299, zero errors, and `layout_overflow` set to `false`.
+
+## Sites that need an account
+
+Open your browser at [staticbox.co/box](https://staticbox.co/box) and sign in to the site there. The agent works in the same browser and stays signed in. Passwords do not go through Dify.
+
+## Who uses the browser
+
+One API key is one browser. Everyone who can run an app with this connection uses that browser, including its sign-ins and the page that is open. For an app that other people can reach, connect a separate browser without personal accounts. Runs that overlap share the same page, so give parallel workflows their own browser.
+
+## Requirements
+
+Dify needs outbound HTTPS access to `staticbox.co`. Pages must be reachable from the public internet.
+
+## Update from 0.1.1
+
+Existing workflows keep working. **Check page** still checks the saved staging URL when it gets no address. `layout_overflow` is now `true` only when the page is wider than the screen.
+
+[Source code](https://github.com/staticbox-co/staticbox/tree/main/integrations/dify) · [StaticBox API guide](https://staticbox.co/agents.md) · [Privacy](https://staticbox.co/privacy) · hello@staticbox.co

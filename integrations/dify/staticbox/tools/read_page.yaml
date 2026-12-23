@@ -1,0 +1,22 @@
+identity:
+  name: read_page
+  author: staticbox-co
+  label:
+    en_US: Read page
+description:
+  human:
+    en_US: Return the plain text of the page that is open now.
+  llm: Returns the plain text of the page that is open now, without refs. Use it to summarize or quote a long page.
+parameters:
+  - name: max_characters
+    type: number
+    required: false
+    default: 12000
+    label:
+      en_US: Maximum length
+    human_description:
+      en_US: How much page text to return at once. Lower it for models with a small context.
+    form: form
+extra:
+  python:
+    source: tools/read_page.py

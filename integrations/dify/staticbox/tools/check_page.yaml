@@ -2,12 +2,21 @@ identity:
   name: check_page
   author: staticbox-co
   label:
-    en_US: Check staging page
+    en_US: Check page
 description:
   human:
-    en_US: Return the HTTP status and counts of console errors, failed requests, and broken images on the configured staging page. Also report horizontal layout overflow.
-  llm: Check the configured staging page after a deployment and return browser diagnostics as JSON.
-parameters: []
+    en_US: Find what is broken on a page after a deployment. Returns the HTTP status and counts of console errors, failed requests and broken images, and whether the page is wider than the screen.
+  llm: Opens a page and reports what is broken on it as JSON. Returns the HTTP status, counts of console errors, failed requests and broken images, and whether the page is wider than the screen.
+parameters:
+  - name: url
+    type: string
+    required: false
+    label:
+      en_US: Address
+    human_description:
+      en_US: The page to check. Leave it empty to check the staging URL saved in the connection.
+    llm_description: The full address of the page to check. Leave it empty to check the staging URL saved in the connection.
+    form: llm
 extra:
   python:
     source: tools/check_page.py

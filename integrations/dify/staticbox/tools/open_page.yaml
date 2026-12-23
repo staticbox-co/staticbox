@@ -1,0 +1,31 @@
+identity:
+  name: open_page
+  author: staticbox-co
+  label:
+    en_US: Open page
+description:
+  human:
+    en_US: Open a web page in your Chrome and return its text, links, buttons and fields.
+  llm: Opens a web page in a real Chrome browser and returns its text, links, buttons and fields. Use it for pages that need JavaScript or where the browser is signed in. Each link, button and field has a ref such as e12, used by Click and Type text.
+parameters:
+  - name: url
+    type: string
+    required: true
+    label:
+      en_US: Address
+    human_description:
+      en_US: The full address of the page, such as https://example.com/
+    llm_description: The full address of the page, such as https://example.com/
+    form: llm
+  - name: max_characters
+    type: number
+    required: false
+    default: 12000
+    label:
+      en_US: Maximum length
+    human_description:
+      en_US: How much page text to return at once. Lower it for models with a small context.
+    form: form
+extra:
+  python:
+    source: tools/open_page.py
