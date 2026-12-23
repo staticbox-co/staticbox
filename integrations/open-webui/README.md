@@ -26,6 +26,14 @@ A card with **Open my browser** appears in the chat. Open it to watch the browse
 
 Ask for a page that needs a sign-in, for example "Open my GitHub notifications". The chat shows a button that opens the live browser. Sign in there and press **Done**, then tell the model to go on. Your password never passes through the chat or the model, and the browser stays signed in for next time.
 
+### Use a StaticBox browser you already have
+
+An email can hold one browser. If yours already has one, connect that one to the chat:
+
+1. On [staticbox.co/box](https://staticbox.co/box), open the **☰** menu if you see it, choose **Connect agent**, press **Create the line to paste**, and copy the line.
+2. In a new chat in Open WebUI, open **Controls → Valves** and choose **StaticBox Browser**.
+3. Press **Default** beside **Api Key**, paste the line and press **Enter**. Open WebUI says "Valves updated".
+
 ### What the model can do
 
 | Action | What it does |
@@ -40,7 +48,6 @@ Ask for a page that needs a sign-in, for example "Open my GitHub notifications".
 ### Good to know
 
 - Each Open WebUI user gets a separate browser. Its key is stored in a private file in Open WebUI's data folder, under `staticbox`.
-- Already have a StaticBox browser? Paste its key under **Controls → Valves** in a chat.
 - For a model with a small context, lower **max_page_characters** in the tool's Valves.
 - The tool talks only to `https://staticbox.co`. It uses `httpx`, which Open WebUI already includes, so it does not run in the optional Tool Sandbox.
 
