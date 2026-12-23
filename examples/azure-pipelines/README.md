@@ -20,7 +20,7 @@ The example checks the public StaticBox demo. For your release, set the actual s
 
 ## Use the packaged task
 
-Use this step if your organization has installed the StaticBox Staging Check task.
+Install the StaticBox Staging Check extension in your Azure DevOps organization, then add this step after deployment. The extension is free to install and requires an active StaticBox browser. [StaticBox plans and trial](https://staticbox.co/staging?ref=azure_pipelines#pipeline)
 
 ```yaml
 - task: StaticBoxStagingCheck@1
@@ -34,4 +34,4 @@ Use this step if your organization has installed the StaticBox Staging Check tas
 
 The packaged task includes the verified check source. It sends the key only to StaticBox and needs outbound HTTPS access to `staticbox.co`.
 
-The [VSIX release](https://github.com/staticbox-co/staticbox/releases/tag/azure-pipelines-v1.0.0) is packaged as a private extension for organization testing. Maintainers can rebuild it with `bash package-extension.sh` and run the task mapping tests with `node --test task.test.cjs`.
+Maintainers can rebuild the VSIX with `bash package-extension.sh` and run the task mapping tests with `node --test task.test.cjs`.

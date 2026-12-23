@@ -2,9 +2,9 @@
   "manifestVersion": 1,
   "id": "staging-check",
   "name": "StaticBox Staging Check",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "publisher": "staticbox",
-  "public": false,
+  "public": true,
   "targets": [
     {
       "id": "Microsoft.VisualStudio.Services"
@@ -38,6 +38,9 @@
     },
     "support": {
       "uri": "https://github.com/staticbox-co/staticbox/issues"
+    },
+    "privacypolicy": {
+      "uri": "https://staticbox.co/privacy"
     }
   },
   "files": [
