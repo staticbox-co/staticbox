@@ -7,7 +7,7 @@
 
 A real Chrome for your AI agent to test your own sites and work in accounts you are allowed to use. It stays signed in, runs on a fixed US home (ISP) IP, and you can watch it live or take over at any time.
 
-**[Start a 7-day free trial](https://staticbox.co/start?ref=github_readme_trial)**: your box opens in a few seconds. Add your email in the bar at the top within five minutes to keep it. No card needed. Or [try the live demo](https://staticbox.co/demo?ref=github_readme) with a practice store.
+**[Start a 7-day free trial](https://staticbox.co/start?ref=github_readme_trial)**: your box opens in a few seconds. Add your email in the bar at the top within five minutes to keep it. No card needed. Then [give your agent its first page](#saved-your-box-give-your-agent-its-first-page). Or [try the live demo](https://staticbox.co/demo?ref=github_readme) with a practice store.
 
 Looking at other hosted browsers? [Compare StaticBox with Browserbase](https://staticbox.co/vs/browserbase?ref=github_readme_compare): price, home IP and saved logins side by side.
 
@@ -42,6 +42,24 @@ StaticBox is for sites you own, your staging and preview deployments, and accoun
 - **Delete or cancel any time.** Delete saved logins from your box whenever you like, and cancel from Manage billing.
 
 Security details: https://staticbox.co/security. Report a problem: security@staticbox.co.
+
+## Saved your box? Give your agent its first page
+
+Do this on the computer where your coding agent runs:
+
+1. Open [your box](https://staticbox.co/box?ref=github_first_page). If you are asked to sign in, use the email you saved it with.
+2. Press **Connect agent**, then **Create the line to paste**, then **Copy**. On a phone or a narrow window, press ☰ first.
+3. Paste it into Claude Code, Codex, Cursor or another agent that can run commands. Add this under it and send both together:
+
+   ```text
+   Then open https://staticbox.co/demo-store in StaticBox, press Sign in (the demo login is filled in), leave the page open, and list the products.
+   ```
+
+4. Keep the box page open beside it. You see the store open and sign in, and your agent answers with six products. Next, ask for a page on your own site.
+
+The copied text contains a key to your box, so paste it only into your own agent. If nothing happens in the box, reload the page and press **Connect agent** again: **Last used** under **Agent keys** shows when the agent last reached your box. If it says "never", create a new line and paste that one.
+
+Claude.ai and ChatGPT connect with a web address instead: see [Connect](#connect).
 
 ## Try a workflow
 
