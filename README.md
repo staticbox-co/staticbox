@@ -88,7 +88,7 @@ Claude and ChatGPT in the browser connect with a web address instead: follow the
 | Report a staging smoke check in Jenkins | [Add the Jenkins staging check](examples/jenkins/) |
 | Give an n8n workflow or AI Agent a browser | [Install the n8n node](https://github.com/staticbox-co/n8n-nodes-staticbox) |
 | Pause for a person and resume in the same Chrome tab | [Try a browser handoff](examples/handoff/) |
-| Check a deployment and reuse its tabs from Hermes Agent | [Install the StaticBox plugin](integrations/hermes/) |
+| Give Hermes Agent a browser that stays signed in | [Install the StaticBox plugin](integrations/hermes/) |
 | Use StaticBox as OpenClaw's own browser | [Set up the OpenClaw browser profile](integrations/openclaw/) |
 | Verify a staging deploy | [StaticBox Staging Check on GitHub Marketplace](https://github.com/marketplace/actions/staticbox-staging-check) |
 | Check staging assets and layout | [Install StaticBox Staging Checks from Skills.sh](https://skills.sh/staticbox-co/staticbox/staticbox-staging-checks) |

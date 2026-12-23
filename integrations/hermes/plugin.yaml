@@ -1,13 +1,16 @@
 name: staticbox
-version: "0.1.0"
-description: Check deployments and list persistent Chrome tabs with StaticBox.
+version: "0.2.0"
+description: Run Hermes' browser tools in your own always-on StaticBox Chrome, check deployments, and hand the browser to a person for sign-ins.
 author: StaticBox
 license: MIT
 homepage: https://staticbox.co/start?ref=hermes_plugin
 requires_hermes: ">=1.0.0"
+provides_browser_providers:
+  - staticbox
 provides_tools:
   - staticbox_check_page
   - staticbox_list_tabs
+  - staticbox_hand_over
 requires_env:
   - STATICBOX_API_KEY
 config_schema:
@@ -15,4 +18,4 @@ config_schema:
     type: secret
     env: STATICBOX_API_KEY
     label: StaticBox API key
-    description: Create a key under Connect agent in your StaticBox.
+    description: Start a free browser at https://staticbox.co/start?ref=hermes_plugin, then choose Connect agent.

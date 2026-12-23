@@ -1,26 +1,54 @@
 # StaticBox for Hermes Agent
 
-Check a deployment from real Chrome, then find the same browser tabs again in a later Hermes session. StaticBox reports the page title, HTTP status, console errors, failed requests, broken images, and layout overflow.
+Give Hermes' built-in browser tools a real Chrome that is always on and stays signed in. Tabs, cookies and logins are still there in the next Hermes session, and you can watch or take over the same browser from any device.
 
-## Install and connect
+Tested with Hermes Agent 1.0.8.
 
-Requires Hermes Agent 1.0.0 or later. [Start a StaticBox trial](https://staticbox.co/start?ref=hermes_plugin) or open your existing box. In the box, choose **Connect agent** and create an API key.
+## Set it up
 
-```sh
-hermes plugins install 'staticbox-co/staticbox#integrations/hermes' --enable
-hermes plugins config staticbox
-```
+1. [Start a free browser](https://staticbox.co/start?ref=hermes_plugin). It runs for five minutes right away and for seven days once you add your email in the bar at the top. No card needed.
+2. In the browser, open the **☰** menu, choose **Connect agent**, then **Create the line to paste**, and copy it. The plugin finds the key in that line.
+3. Install the plugin and paste the line as the **StaticBox API key**:
 
-Paste the key into the **StaticBox API key** field. Start a new Hermes session and ask:
+   ```sh
+   hermes plugins install 'staticbox-co/staticbox#integrations/hermes' --enable
+   hermes plugins config staticbox
+   ```
 
-> Use StaticBox to check `https://example.com/` and report the HTTP status, title, and any page problems.
+4. Make it Hermes' browser: run `hermes tools`, open **Browser Automation** and choose **StaticBox**. Or set it in `config.yaml`:
 
-In a later session, ask Hermes to list the open StaticBox tabs. Look for **Example Domain**. Use a dedicated box for staging checks if other people or agents are using your regular browser. Run checks on pages you operate or have permission to test.
+   ```yaml
+   browser:
+     cloud_provider: staticbox
+   ```
+
+5. Start a new Hermes session and ask:
+
+   > Open https://staticbox.co/demo-store/products in the browser, add the cheapest product to the cart and tell me the cart count.
+
+## Sign in once
+
+Ask Hermes to open a site that needs a login and to hand the browser over to you. It answers with a private link that works for 60 minutes. Sign in there, choose **Done, hand back**, and Hermes goes on in the signed-in browser. The login is still there next time.
+
+## What the plugin adds
+
+| | |
+| --- | --- |
+| **StaticBox** under Browser Automation | Hermes' own browser tools run in your StaticBox Chrome |
+| `staticbox_hand_over` | A private link for you to see and use the browser |
+| `staticbox_check_page` | HTTP status, title, console errors, failed requests, broken images and layout overflow of a page |
+| `staticbox_list_tabs` | The tabs that are open now, including tabs from earlier sessions |
+
+All Hermes sessions share the one browser, and closing a session leaves its tabs open. Use a separate StaticBox if several agents work at the same time.
+
+## When Hermes uses its local browser instead
+
+Hermes switches to its local browser if StaticBox does not answer. Ask it to list the StaticBox tabs to see why. After the first five minutes, open [your box](https://staticbox.co/box) in the web browser you created it with and enter your email. The key stays the same.
 
 ## Access and cost
 
-- The page check opens the URL in the current StaticBox tab. The tab list can wake an idle box and returns its open tab titles and URLs to Hermes.
-- The plugin gets its API key from Hermes and sends it as a bearer token to the StaticBox HTTPS API. Website requests run in StaticBox Chrome. The plugin uses no local shell commands, browser processes, file access, or telemetry.
-- StaticBox is free for seven days with no card required. Keeping a box after the trial costs $5 per month. If the trial expires, the plugin can return the box's private payment link.
+- The plugin reads `STATICBOX_API_KEY` through Hermes and sends it only to `staticbox.co`: as a bearer token for the tools and in the encrypted browser connection address. Pages load in StaticBox Chrome.
+- It runs no shell commands or local browsers, reads and writes no files and sends no telemetry.
+- StaticBox is free for seven days with no card. After that a browser costs $5 per month.
 
 [StaticBox docs](https://staticbox.co/docs) · [Service terms](https://staticbox.co/terms) · [Privacy](https://staticbox.co/privacy)
