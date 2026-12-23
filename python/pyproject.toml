@@ -1,0 +1,37 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "staticbox"
+version = "0.1.0"
+description = "A real Chrome that stays signed in, for Playwright, Browser Use and any Python agent."
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "StaticBox", email = "hello@staticbox.co" }]
+keywords = ["browser", "ai-agents", "browser-automation", "playwright", "browser-use", "chrome", "cdp", "staging"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "Programming Language :: Python :: 3",
+  "Topic :: Internet :: WWW/HTTP :: Browsers",
+  "Topic :: Software Development :: Testing",
+]
+
+[project.optional-dependencies]
+playwright = ["playwright>=1.40"]
+
+[project.scripts]
+staticbox = "staticbox.cli:main"
+
+[project.urls]
+Homepage = "https://staticbox.co/?ref=pypi_package"
+"Live demo" = "https://staticbox.co/demo?ref=pypi_package"
+Documentation = "https://staticbox.co/docs?ref=pypi_package"
+Source = "https://github.com/staticbox-co/staticbox/tree/main/python"
+Issues = "https://github.com/staticbox-co/staticbox/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/staticbox"]
