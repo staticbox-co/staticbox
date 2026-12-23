@@ -66,6 +66,7 @@ Claude and ChatGPT in the browser connect with a web address instead: follow the
 | Goal | Start here |
 | --- | --- |
 | Check a page from a coding agent | [Run a live example and connect your agent](https://staticbox.co/claude-code?ref=github_workflows#first-check) |
+| Use StaticBox from Python, or check a page with one `uvx` command | [Install the Python package](python/) |
 | Pick up a browser tab in a new Playwright process | [Open a page and reconnect over CDP](examples/playwright/) |
 | Pick up a browser tab in a new Puppeteer process | [Reconnect with Puppeteer](examples/puppeteer/) |
 | Pick up a browser tab from another agent-browser session | [Install the StaticBox provider](https://github.com/staticbox-co/agent-browser-plugin-staticbox) |
