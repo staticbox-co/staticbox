@@ -9,6 +9,8 @@ A real Chrome for your AI agent to test your own sites and work in accounts you 
 
 **[Start a 7-day free trial](https://staticbox.co/start?ref=github_readme_trial)**: your box opens in a few seconds. Add your email in the bar at the top within five minutes to keep it. No card needed. Or [try the live demo](https://staticbox.co/demo?ref=github_readme) with a practice store.
 
+Looking at other hosted browsers? [Compare StaticBox with Browserbase](https://staticbox.co/vs/browserbase?ref=github_readme_compare): price, home IP and saved logins side by side.
+
 ![StaticBox](assets/og.png)
 
 - **Real browser, fixed address.** Desktop Google Chrome on a US home (ISP) IP that stays the same, so your staging allowlists and account security settings see one consistent browser.
@@ -16,6 +18,17 @@ A real Chrome for your AI agent to test your own sites and work in accounts you 
 - **Always there.** The box sleeps when idle and wakes with the same tabs, cookies and IP.
 - **You stay in the loop.** Watch live, take over for a step, then hand it back.
 - **One call to start.** Try it as a 5-minute guest with no sign-up. Add your email for 7 days free, then $5/month.
+
+## StaticBox or Browserbase?
+
+| | StaticBox | Browserbase Developer |
+| --- | --- | --- |
+| Price | $5 a month | $20 a month |
+| Browser hours | Not metered | 100, then $0.12 each |
+| Home IP traffic | Included (trial: 1 GB) | 1 GB, then $12 per GB |
+| Best for | One agent that stays signed in | Many browsers at once |
+
+[See the full comparison and start free](https://staticbox.co/vs/browserbase?ref=github_readme_compare). No card needed.
 
 ## Authorized use and safeguards
 
