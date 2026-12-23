@@ -59,7 +59,7 @@ Do this on the computer where your coding agent runs:
 
 The copied text contains a key to your box, so paste it only into your own agent. If nothing happens in the box, reload the page and press **Connect agent** again: **Last used** under **Agent keys** shows when the agent last reached your box. If it says "never", create a new line and paste that one.
 
-Claude.ai and ChatGPT connect with a web address instead: see [Connect](#connect).
+Claude and ChatGPT in the browser connect with a web address instead: follow the steps for [Claude.ai](#claudeai) or [ChatGPT](#chatgpt).
 
 ## Try a workflow
 
@@ -99,7 +99,7 @@ The MCP server is `https://staticbox.co/mcp` (Streamable HTTP). [Start your tria
 |---|---|
 | Claude Code | `claude mcp add --scope user --transport http staticbox https://staticbox.co/mcp`, then in Claude Code type `/mcp`, pick staticbox, choose Authenticate. Then [paste the first prompt](https://staticbox.co/claude-code?ref=github_readme_first_prompt#first-prompt) and Claude replies with the page title |
 | Claude Code plugin (skill + MCP) | `/plugin marketplace add staticbox-co/staticbox` then `/plugin install staticbox@staticbox`. Type `/mcp`, pick staticbox and choose Authenticate to start a guest box. If an install from another marketplace stops at `Host key verification failed`, run `claude update` and install again. |
-| Claude.ai, Claude Desktop | Settings, Connectors, Add custom connector: `https://staticbox.co/mcp` |
+| Claude.ai, Claude Desktop | [Connect StaticBox to Claude.ai](#claudeai) |
 | Codex | `codex mcp add staticbox --url https://staticbox.co/mcp` |
 | Codex plugin (skill + MCP) | `codex plugin marketplace add staticbox-co/staticbox` then `codex plugin add staticbox@staticbox`. Run `codex mcp login staticbox` to sign in, then start a new Codex session |
 | Cursor | Add to `~/.cursor/mcp.json`: `{"mcpServers":{"staticbox":{"url":"https://staticbox.co/mcp"}}}` |
@@ -114,7 +114,7 @@ The MCP server is `https://staticbox.co/mcp` (Streamable HTTP). [Start your tria
 | GitHub Copilot CLI | [Install the StaticBox plugin](#github-copilot-cli) |
 | Kiro | [Install in Kiro](https://kiro.dev/launch/mcp/add?name=staticbox&config=%7B%22url%22%3A%22https%3A%2F%2Fstaticbox.co%2Fmcp%22%2C%22disabled%22%3Afalse%2C%22autoApprove%22%3A%5B%5D%7D) or [add the StaticBox Power](#kiro) |
 | Gemini CLI | `gemini extensions install https://github.com/staticbox-co/staticbox` |
-| ChatGPT (developer mode) | Add a connector with the URL `https://staticbox.co/mcp` |
+| ChatGPT | [Connect StaticBox to ChatGPT](#chatgpt) |
 | Any agent with a shell | `curl -fsSL https://staticbox.co/install.sh \| sh` installs the skill and a key for Claude Code, Codex and pi |
 
 Or tell your agent: **"Use StaticBox from now on: https://staticbox.co/agents.md"**. It gets a key in one call and keeps using it.
@@ -122,6 +122,42 @@ Or tell your agent: **"Use StaticBox from now on: https://staticbox.co/agents.md
 For the [standalone Agent Skill](https://www.skills.sh/staticbox-co/staticbox/staticbox), run `npx skills add staticbox-co/staticbox --skill staticbox`. In a connected client, try “Open https://example.com in StaticBox and tell me its page title.”
 
 The [Cursor plugin package](.cursor-plugin/plugin.json) bundles the same skill and StaticBox connection. To try the same workflow in Cursor, add the MCP connection above and run `npx skills add staticbox-co/staticbox --skill staticbox --agent cursor`. The plugin is free to install. Keeping a hosted StaticBox after its seven-day trial costs $5/month through StaticBox.
+
+### Claude.ai
+
+In your browser, on a computer:
+
+1. Open [your box](https://staticbox.co/box?ref=github_first_page) and sign in with the email you saved it with. No box yet? [Start your trial](https://staticbox.co/start?ref=github_readme_connect) and add your email first.
+2. In the same browser, open [claude.ai/plugins](https://claude.ai/plugins), press **Add**, then **Add custom connector**.
+3. Paste `https://staticbox.co/mcp` as the server URL and press **Continue**, then **Add**. Leave the other settings as they are.
+4. On the StaticBox page that opens, press **Use my box**. If it says **Start my box** instead, you are not signed in yet. Go back to step 1 first, so Claude gets the box you saved and not a new one.
+5. Start a new chat and send this:
+
+   ```text
+   Open https://staticbox.co/demo-store in StaticBox, press Sign in (the demo login is filled in), leave the page open, and list the products.
+   ```
+
+Claude asks before each step in your box: press **Allow once** each time. You see the store open and sign in on your box page, and Claude answers with six products. The connector also works in Claude Desktop when you use the same Claude account.
+
+No **Add custom connector** in the menu? Your plan or workspace may not offer it. Use Claude Code, Codex, Cursor or another agent that can run commands instead: [give your agent its first page](#saved-your-box-give-your-agent-its-first-page).
+
+### ChatGPT
+
+In your browser, on a computer:
+
+1. Open [your box](https://staticbox.co/box?ref=github_first_page) and sign in with the email you saved it with. No box yet? [Start your trial](https://staticbox.co/start?ref=github_readme_connect) and add your email first.
+2. In the same browser, open [chatgpt.com/plugins](https://chatgpt.com/plugins), press **Add**, then **Add custom MCP server**.
+3. Type `StaticBox` as the name and paste `https://staticbox.co/mcp` as the server URL. Leave **OAuth** as it is, tick **I understand and want to continue** and press **Create as a plugin**.
+4. Press **Continue to StaticBox**, then **Use my box**. If it says **Start my box** instead, you are not signed in yet. Go back to step 1 first, so ChatGPT gets the box you saved and not a new one.
+5. Start a new chat and send this:
+
+   ```text
+   Open https://staticbox.co/demo-store in StaticBox, press Sign in (the demo login is filled in), leave the page open, and list the products.
+   ```
+
+You see the store open and sign in on your box page, and ChatGPT answers with six products. If it asks for permission on the way, allow it.
+
+No **Add custom MCP server** in the menu? Your plan or workspace may not offer it. Use Claude Code, Codex, Cursor or another agent that can run commands instead: [give your agent its first page](#saved-your-box-give-your-agent-its-first-page).
 
 ### OpenClaw
 
