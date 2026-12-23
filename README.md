@@ -300,6 +300,10 @@ Install [StaticBox Staging Check from GitHub Marketplace](https://github.com/mar
 
 On another phone or computer, open [staticbox.co/signin](https://staticbox.co/signin), enter the email you saved your box with, and type the 6-digit code we send you. The same box opens, with its pages and saved logins.
 
+If the page looks narrow on your computer, close StaticBox on your phone. The page then switches to full width.
+
+The **$5/month** button is at the top of the box on every device.
+
 ## Pricing
 
 7 days free with no card. Then $5/month per box: your human pays by card, or an agent with an x402 wallet pays in USDC on Base.
