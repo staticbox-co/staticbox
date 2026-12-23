@@ -25,7 +25,13 @@ async function check() {
     body: JSON.stringify({ url: preview.href, format: 'text', max_chars: 50_000 }),
     signal: AbortSignal.timeout(90_000),
   });
-  if (response.status === 402) throw new Error('Renew the StaticBox trial or subscription.');
+  if (response.status === 402 || response.status === 403) {
+    const reason = (await response.json().catch(() => null))?.error;
+    if (reason === 'registration_required' || reason === 'claim_required') {
+      throw new Error('The first 5 minutes of this StaticBox browser are over. Open https://staticbox.co/box in the web browser you created it with and enter your email to go on free for 7 days, no card needed. The key stays the same.');
+    }
+    if (response.status === 402) throw new Error('The free or paid time of this StaticBox browser has ended. Open https://staticbox.co/box to keep it.');
+  }
   if (!response.ok) throw new Error(`StaticBox returned HTTP ${response.status}.`);
 
   const page = await response.json();
