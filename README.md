@@ -86,7 +86,7 @@ Claude and ChatGPT in the browser connect with a web address instead: follow the
 | Confirm a release marker from a Windmill flow | [Add the Windmill release check](examples/windmill/) |
 | Check the deployed commit on an Expo Hosting preview | [Add the Expo preview workflow](examples/expo/) |
 | Report a staging smoke check in Jenkins | [Add the Jenkins staging check](examples/jenkins/) |
-| Open a page or check a deployment in n8n | [Install the StaticBox community node](integrations/n8n/) |
+| Give an n8n workflow or AI Agent a browser | [Install the n8n node](https://github.com/staticbox-co/n8n-nodes-staticbox) |
 | Pause for a person and resume in the same Chrome tab | [Try a browser handoff](examples/handoff/) |
 | Check a deployment and reuse its tabs from Hermes Agent | [Install the StaticBox plugin](integrations/hermes/) |
 | Use StaticBox as OpenClaw's own browser | [Set up the OpenClaw browser profile](integrations/openclaw/) |
