@@ -57,8 +57,12 @@ const checkPage = createAction({
       method: 'POST',
       body: JSON.stringify({ url: url.href }),
     });
-    if (response.status === 402) {
-      throw new Error('This StaticBox plan has expired. Open your browser dashboard to resume it.');
+    if (response.status === 402 || response.status === 403) {
+      const reason = (await response.json().catch(() => null))?.error;
+      if (reason === 'registration_required' || reason === 'claim_required') {
+        throw new Error('The first 5 minutes of this StaticBox browser are over. Open https://staticbox.co/box in the web browser you created it with and enter your email to go on free for 7 days, no card needed. The key stays the same.');
+      }
+      if (response.status === 402) throw new Error('The free or paid time of this StaticBox browser has ended. Open https://staticbox.co/box to keep it.');
     }
     if (!response.ok) {
       throw new Error(`StaticBox could not check the page (HTTP ${response.status}).`);
