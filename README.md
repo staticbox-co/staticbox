@@ -72,6 +72,7 @@ Claude and ChatGPT in the browser connect with a web address instead: follow the
 | Pick up a browser tab from another agent-browser session | [Install the StaticBox provider](https://github.com/staticbox-co/agent-browser-plugin-staticbox) |
 | Keep the same tabs across Playwright MCP sessions | [Connect Microsoft Playwright MCP to StaticBox](examples/playwright-mcp/) |
 | Check a deployed page from an Activepieces flow | [Install the StaticBox piece](examples/activepieces/) |
+| Give Grok Bot a browser that stays signed in | [Add the StaticBox connector](integrations/grok-bot/) |
 | Give a Dify agent or workflow a browser, or check a staging page from it | [Install the StaticBox tool](integrations/dify/staticbox/) |
 | Check a deployment from Flowise | [Import the StaticBox staging workflow](integrations/flowise/) |
 | Give a model in Open WebUI its own browser | [Import the StaticBox Browser tool](integrations/open-webui/) |
