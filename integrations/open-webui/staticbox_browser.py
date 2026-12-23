@@ -2,7 +2,7 @@
 title: StaticBox Browser
 author: staticbox
 author_url: https://staticbox.co/?ref=openwebui_tool
-version: 1.0.0
+version: 1.0.1
 license: MIT
 description: A real Chrome your model can use: open and read pages, click, type, take screenshots and work on sites you signed in to. No API key or sign-up for the first 5 minutes.
 required_open_webui_version: 0.11.4
@@ -14,6 +14,7 @@ import hashlib
 import html
 import json
 import os
+import re
 from pathlib import Path
 
 import httpx
@@ -26,7 +27,7 @@ except ImportError:
 
 BASE = "https://staticbox.co"
 TAG = "openwebui_tool"
-AGENT = "staticbox-openwebui-tool/1.0.0"
+AGENT = "staticbox-openwebui-tool/1.0.1"
 
 
 class Tools:
@@ -41,13 +42,14 @@ class Tools:
     class UserValves(BaseModel):
         api_key: str = Field(
             default="",
-            description="Optional. Your StaticBox key (sb_...), if you already have a browser. Empty: the tool starts a free one for you.",
+            description="Optional. If you already have a StaticBox browser: its key (sb_...), or the whole line that Connect agent gives you. Press Enter to save. Empty: the tool starts a free one for you.",
             json_schema_extra={"input": {"type": "password"}},
         )
 
     def __init__(self):
         self.valves = self.Valves()
         self._locks = {}
+        self._asked = set()
 
     async def open_page(self, url: str, __user__: dict = None, __event_emitter__=None) -> str:
         """
@@ -125,7 +127,7 @@ class Tools:
         await self._status(__event_emitter__, "Ready", done=True)
         link = data.get("view_url")
         if code != 200 or not link:
-            return await self._problem(code, data, __event_emitter__)
+            return await self._problem(code, data, __event_emitter__, __user__)
         await self._card(
             __event_emitter__,
             f"Sign in to {site}",
@@ -146,7 +148,7 @@ class Tools:
         code, data = await self._call(action, body, user, emit)
         await self._status(emit, "Done" if code == 200 else "The browser needs attention", done=True)
         if code != 200:
-            return await self._problem(code, data, emit)
+            return await self._problem(code, data, emit, user)
         if "picture" in data:
             return data["picture"]
         data.pop("say_to_human", None)
@@ -225,9 +227,33 @@ class Tools:
             data = {}
         return answer.status_code, data if isinstance(data, dict) else {"text": json.dumps(data)}
 
-    async def _problem(self, code, data, emit):
+    async def _problem(self, code, data, emit, user=None):
         kind = data.get("error")
+        uid = str((user or {}).get("id") or "")
+        if code == 401 and self._own_key(user):
+            return (
+                "StaticBox does not know the key saved for this tool. Tell the user to open Controls > Valves in this chat, "
+                "choose StaticBox Browser, then paste a new key and press Enter, or clear the field and press Enter to start a free browser. Do not retry before that."
+            )
         if kind in ("registration_required", "claim_required") and data.get("claim_url"):
+            # An email can hold one browser. Someone who had one already is signed in to that
+            # one, so this chat needs its key.
+            if uid in self._asked:
+                await self._card(
+                    emit,
+                    "Did your email already have a StaticBox browser?",
+                    "Then you are now signed in to that one. There, open the \u2630 menu, choose Connect agent, press Create the line to paste and copy it. "
+                    "Here, open Controls > Valves, choose StaticBox Browser, press Default beside Api Key, paste it and press Enter. "
+                    "Not entered your email yet? The button below still works.",
+                    data["claim_url"],
+                    "Continue free",
+                )
+                return (
+                    "This browser is still waiting for an email. The new card in the chat explains both ways to go on: enter an email, "
+                    "or, if that email already had a StaticBox browser, paste the line from that browser under Controls > Valves and press Enter. "
+                    "Tell the user and wait for the answer. Do not retry before that."
+                )
+            self._asked.add(uid)
             await self._card(
                 emit,
                 "Keep this browser, free for 7 days",
@@ -255,7 +281,11 @@ class Tools:
 
     def _own_key(self, user):
         valves = (user or {}).get("valves")
-        return (getattr(valves, "api_key", "") or "").strip()
+        text = (getattr(valves, "api_key", "") or "").strip()
+        # Connect agent copies a whole sentence, and a one-line field drops its line breaks.
+        # A key is sb_ and 32 characters, so it can be cut out of either.
+        found = re.search(r"sb_[\w-]{32}", text)
+        return found.group(0) if found else text
 
     # Each Open WebUI user gets a browser of their own. Its key is kept in a private file
     # in Open WebUI's data folder, so it survives a restart and nobody else's chat uses it.
