@@ -62,7 +62,7 @@ Use the StaticBox Staging Checks connector to verify a release from a chat. It o
 3. Select **OAuth 2.1**. Click **Register Client**, then **Save**. Keep the connection ID shown by Open WebUI.
 4. In a chat with a model that supports tool calling, open **+ → Tools** and enable **StaticBox Staging Checks**. Approve access to your StaticBox account, or choose **Start a trial and connect**.
 
-An admin can also reopen the saved connector and choose **Authorize OAuth**. Complete approval in the browser where you signed in to Open WebUI. [Open WebUI MCP setup](https://docs.openwebui.com/features/extensibility/mcp/)
+An admin can also reopen the saved connector and choose **Authorize OAuth**. Complete approval in the browser where you signed in to Open WebUI. [Open WebUI MCP setup](https://docs.openwebui.com/features/tools/mcp)
 
 ### Run a sample check
 
