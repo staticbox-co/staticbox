@@ -41,6 +41,8 @@ Ask Hermes to open a site that needs a login and to hand the browser over to you
 
 All Hermes sessions share the one browser, and closing a session leaves its tabs open. Use a separate StaticBox if several agents work at the same time.
 
+After a few minutes without work the browser sleeps, and it wakes up at the next step with its tabs and logins. Hermes then starts on a blank tab. Ask it to switch to the tab it had open.
+
 ## When Hermes uses its local browser instead
 
 Hermes switches to its local browser if StaticBox does not answer. Ask it to list the StaticBox tabs to see why. After the first five minutes, open [your box](https://staticbox.co/box) in the web browser you created it with and enter your email. The key stays the same.
