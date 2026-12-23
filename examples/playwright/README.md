@@ -2,15 +2,15 @@
 
 Open Example Domain from one Python process and find the same tab from a second. This is useful when one test run prepares a browser and the next run picks up its tabs.
 
-Use a [StaticBox trial](https://staticbox.co/start?ref=github_playwright_recipe) or your existing box. Copy its API key into the `STATICBOX_KEY` environment variable in the terminal where you will run the example.
-
-Install Playwright and run the two commands in order from this directory.
+Run these commands in order from this directory. No sign-up and no local browser needed.
 
 ```sh
-python -m pip install playwright
+python -m pip install "staticbox[playwright]"
 python reconnect.py open
 python reconnect.py resume
 ```
+
+The first run starts a real Chrome in the cloud, free for 5 minutes, and prints a link where you can watch it. Add your email there to keep it free for 7 days, no card. After that it is $5 a month if you want to go on.
 
 Both commands print the same URL and title.
 
@@ -18,4 +18,6 @@ Both commands print the same URL and title.
 https://example.com/ | Example Domain
 ```
 
-Playwright connects to the existing cloud Chrome through CDP. Each process disconnects when it exits, so the cloud tab is still open after the example. Close it in the [live browser](https://staticbox.co) when you are done. The API key travels only in the Authorization header to StaticBox.
+Each process disconnects when it exits, so the cloud tab is still open after the example. The next run finds it because the key of your browser is saved in `~/.config/staticbox/key`, readable only by you. To use a box you already have, open it, choose **Connect agent** and put the key in the `STATICBOX_KEY` environment variable.
+
+[More about the Python package](../../python/README.md)

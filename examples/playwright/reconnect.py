@@ -1,7 +1,7 @@
 import argparse
-import os
 
 from playwright.sync_api import sync_playwright
+from staticbox import Box
 
 
 EXAMPLE_URL = "https://example.com/"
@@ -12,14 +12,8 @@ def main():
     parser.add_argument("mode", choices=("open", "resume"))
     args = parser.parse_args()
 
-    api_key = os.environ.get("STATICBOX_KEY")
-    if not api_key:
-        parser.error("Set STATICBOX_KEY to your StaticBox API key.")
-
     with sync_playwright() as playwright:
-        browser = playwright.chromium.connect_over_cdp(
-            "wss://staticbox.co/cdp", headers={"Authorization": f"Bearer {api_key}"}
-        )
+        browser = Box().connect(playwright)
         context = browser.contexts[0]
         if args.mode == "open":
             page = context.new_page()
