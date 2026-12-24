@@ -4,8 +4,8 @@ build-backend = "hatchling.build"
 
 [project]
 name = "staticbox"
-version = "0.1.0"
-description = "A real Chrome that stays signed in, for Playwright, Browser Use and any Python agent."
+version = "0.1.1"
+description = "A real Chrome that keeps your logins, for AI agents, Playwright and Browser Use."
 readme = "README.md"
 requires-python = ">=3.9"
 license = "MIT"

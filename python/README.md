@@ -20,18 +20,21 @@ pip install staticbox
 from staticbox import Box
 
 box = Box()
-page = box.open("https://example.com")
-print(page["title"])
-print(box.read())
-box.screenshot("page.jpg")
+page = box.open("https://staticbox.co/demo-store")
+print(page["snapshot"])
 ```
 
-`open` returns a snapshot in which every link, button and field has a ref. Use the ref to act on it:
+`open` returns a snapshot in which every link, button and field has a ref. Use the ref to act on it, such as `box.type("e31", "running shoes", submit=True)`.
 
-```python
-box.type("e31", "running shoes", submit=True)
-box.click("e12")
-```
+| Call | What it does |
+| --- | --- |
+| `box.open(url)` | opens a page and returns its title and snapshot |
+| `box.snapshot()` | the page as it is now |
+| `box.type(ref, text, submit=False)` | fills a field, and presses Enter with `submit=True` |
+| `box.click(ref)` | clicks |
+| `box.read()` | the text of the page |
+| `box.screenshot("page.jpg")` | a picture of the page |
+| `box.ask_human(note)` | a private link for a step a person should do |
 
 ## With Playwright
 
@@ -66,7 +69,7 @@ agent = Agent(task="List the products on https://staticbox.co/demo-store", llm=l
 
 ## When a site needs a person
 
-Your script never needs the password. Ask for the sign-in once, and the box stays signed in:
+Your script never needs the password. Ask for the sign-in once, and the box keeps the login:
 
 ```python
 import time
