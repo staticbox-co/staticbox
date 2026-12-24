@@ -29,7 +29,7 @@ class StaticBoxError(Exception):
 
 
 class Box:
-    """One hosted Chrome with its own profile and a fixed US home IP address.
+    """One hosted Chrome with its own profile and a real US home IP address.
 
     The key comes from `key`, then the STATICBOX_KEY variable, then ~/.config/staticbox/key.
     With none of them, the first call starts a free box and saves its key in that file.

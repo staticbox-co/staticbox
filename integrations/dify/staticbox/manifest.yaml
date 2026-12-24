@@ -5,7 +5,7 @@ name: staticbox
 label:
   en_US: StaticBox
 description:
-  en_US: A real, always-on Chrome browser for your agents. Open and read pages, click, type, take screenshots, stay signed in to sites and check deployments. 7 days free, no card.
+  en_US: A real Chrome browser for your agents that keeps your logins. Open and read pages, click, type, take screenshots and check deployments. 7 days free, no card.
 tags:
   - utilities
 icon: icon.png

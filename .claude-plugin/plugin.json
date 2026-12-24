@@ -1,7 +1,7 @@
 {
   "name": "staticbox",
   "version": "1.0.0",
-  "description": "A real Chrome on a fixed US home IP for your agent: stays signed in to your accounts, opens sites that turn away cloud servers, and you can watch it live.",
+  "description": "A real Chrome on a real US home IP for your agent: keeps your logins, opens sites that turn away cloud servers, and you can watch it live.",
   "author": {
     "name": "StaticBox",
     "email": "hello@staticbox.co",
