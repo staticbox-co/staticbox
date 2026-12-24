@@ -106,7 +106,7 @@ class StaticBoxBrowser(BrowserProvider):
         return {
             "name": self.display_name,
             "badge": "free trial",
-            "tag": "Your own always-on Chrome that stays signed in. 7 days free, no card",
+            "tag": "Your own Chrome that keeps your logins. 7 days free, no card",
             "env_vars": [
                 {
                     "key": KEY,

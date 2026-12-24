@@ -1,6 +1,6 @@
 # StaticBox for Hermes Agent
 
-Give Hermes' built-in browser tools a real Chrome that is always on and stays signed in. Tabs, cookies and logins are still there in the next Hermes session, and you can watch or take over the same browser from any device.
+Give Hermes' built-in browser tools a real Chrome that keeps your logins and is ready when Hermes calls. Tabs, cookies and logins are still there in the next Hermes session, and you can watch or take over the same browser from any device.
 
 Tested with Hermes Agent 1.0.8.
 

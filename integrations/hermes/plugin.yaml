@@ -1,6 +1,6 @@
 name: staticbox
 version: "0.2.0"
-description: Run Hermes' browser tools in your own always-on StaticBox Chrome, check deployments, and hand the browser to a person for sign-ins.
+description: Run Hermes' browser tools in your own StaticBox Chrome that keeps your logins, check deployments, and hand the browser to a person for sign-ins.
 author: StaticBox
 license: MIT
 homepage: https://staticbox.co/start?ref=hermes_plugin
