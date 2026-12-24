@@ -17,6 +17,10 @@ def main(argv=None):
     read.add_argument("url")
     commands.add_parser("cdp-url", help="print a CDP address for one connection within a minute")
     args = parser.parse_args(argv)
+    # Captured output on Windows is not UTF-8. A sign it does not know is written as its code, like \u2713, and must not stop the command.
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(errors="backslashreplace")
     box = Box()
     try:
         if args.command == "read":

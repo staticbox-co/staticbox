@@ -10,7 +10,7 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 __all__ = ["Box", "StaticBoxError", "__version__"]
 
 BASE = "https://staticbox.co"

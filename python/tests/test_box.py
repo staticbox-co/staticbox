@@ -2,6 +2,7 @@ import io
 import json
 import os
 import stat
+import sys
 import urllib.error
 import urllib.request
 from email.message import Message
@@ -93,3 +94,25 @@ def test_screenshot_writes_the_picture(web, tmp_path):
     web[1].append(Answer(b"\xff\xd8jpeg", "image/jpeg"))
     assert Box(KEY).screenshot(tmp_path / "p.jpg") == b"\xff\xd8jpeg"
     assert (tmp_path / "p.jpg").read_bytes() == b"\xff\xd8jpeg"
+
+
+@pytest.mark.parametrize("encoding", ["cp1252", "cp936"])
+@pytest.mark.parametrize("command", ["check", "read"])
+def test_captured_windows_output_does_not_stop_on_a_sign(web, monkeypatch, encoding, command):
+    monkeypatch.setenv("STATICBOX_KEY", KEY)
+    out = io.TextIOWrapper(io.BytesIO(), encoding=encoding)
+    monkeypatch.setattr(sys, "stdout", out)
+    web[1].append(Answer({"status": 200, "title": "Paid \u2713 \U0001f389", "url": "https://a.test/", "problems": [], "content": "Paid \u2713 \U0001f389"}))
+    assert main([command, "https://a.test/"]) == 0
+    out.flush()
+    assert rb"Paid \u2713 \U0001f389" in out.buffer.getvalue()
+
+
+def test_captured_windows_output_keeps_chinese_text(web, monkeypatch):
+    monkeypatch.setenv("STATICBOX_KEY", KEY)
+    out = io.TextIOWrapper(io.BytesIO(), encoding="cp1252")
+    monkeypatch.setattr(sys, "stdout", out)
+    web[1].append(Answer({"status": 200, "title": "", "url": "https://a.test/", "content": "\u4ef7\u683c 5"}))
+    assert main(["read", "https://a.test/"]) == 0
+    out.flush()
+    assert rb"\u4ef7\u683c 5" in out.buffer.getvalue()
