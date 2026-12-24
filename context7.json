@@ -1,0 +1,5 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "StaticBox",
+  "description": "A real Chrome browser for AI agents that keeps your logins, on a real US home IP. MCP server, REST API and skills for coding agents."
+}
