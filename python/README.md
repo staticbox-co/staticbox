@@ -1,6 +1,6 @@
 # staticbox
 
-A real Chrome for your Python scripts and agents. It runs in the cloud, stays signed in between runs, and keeps the same US home IP address. You can watch it live and take over at any time.
+A real Chrome for your Python scripts and agents. It runs in the cloud, keeps your logins between runs, and uses a real US home IP address. You can watch it live and take over at any time.
 
 ```sh
 uvx staticbox check https://your-preview.example.com

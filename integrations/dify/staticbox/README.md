@@ -1,6 +1,6 @@
 # StaticBox for Dify
 
-Give your Dify agents and workflows a real Chrome browser. It runs in the cloud on a fixed US home address, keeps its sign-ins between runs, and you can watch it live.
+Give your Dify agents and workflows a real Chrome browser. It runs in the cloud on a real US home address, keeps your logins between runs, and you can watch it live.
 
 ## Set up
 

@@ -1,7 +1,7 @@
 {
   "protocolVersion": "1.0.0",
   "name": "StaticBox",
-  "description": "Always-on persistent desktop Chrome on a fixed US residential ISP IP for AI agents and staging QA. Stays signed in across runs via Remote MCP, REST API, Agent Skill, and Playwright CDP.",
+  "description": "Persistent desktop Chrome on a real US home IP for AI agents and staging QA. Keeps your logins between runs via Remote MCP, REST API, Agent Skill, and Playwright CDP.",
   "url": "https://staticbox.co/mcp",
   "version": "1.0.2",
   "documentationUrl": "https://staticbox.co/docs",
@@ -34,7 +34,7 @@
     {
       "id": "persistent-browser-navigation",
       "name": "Persistent Residential Browser Navigation",
-      "description": "Open, read, interact with, and capture screenshots of public or authorized signed-in pages in a dedicated desktop Chrome session on a fixed US residential IP.",
+      "description": "Open, read, interact with, and capture screenshots of public or authorized signed-in pages in a desktop Chrome session on a real US home IP.",
       "tags": [
         "browser",
         "chrome",
