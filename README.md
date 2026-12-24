@@ -120,6 +120,7 @@ The MCP server is `https://staticbox.co/mcp` (Streamable HTTP). [Start your tria
 | Gemini CLI | `gemini extensions install https://github.com/staticbox-co/staticbox` |
 | ChatGPT | [Connect StaticBox to ChatGPT](#chatgpt) |
 | Any agent with a shell | `curl -fsSL https://staticbox.co/install.sh \| sh` installs the skill and a key for Claude Code, Codex and pi |
+| Claude Code or Codex on Windows | Open your box on the Windows computer, press **Connect agent**, open **More ways to connect**, copy the line under **Set up Claude Code, Codex and pi** and run it in PowerShell. Then start a new conversation. |
 
 Or tell your agent: **"Use StaticBox from now on: https://staticbox.co/agents.md"**. It gets a key in one call and keeps using it.
 
