@@ -1,0 +1,65 @@
+{
+  "$schema": "https://raw.githubusercontent.com/Mintplex-Labs/anything-llm/refs/heads/master/server/utils/agents/imported-manifest.schema.json",
+  "active": true,
+  "hubId": "staticbox-browser",
+  "name": "StaticBox Browser",
+  "schema": "skill-1.0.0",
+  "version": "1.0.1",
+  "description": "StaticBox: a real Chrome browser that keeps its logins. Opens pages, reads their text, clicks and types. When a site needs a sign-in, it returns a private link where the user signs in, so passwords stay out of the chat. Use it for pages behind a login and pages that need clicks or typing. The first use starts a free browser and returns the StaticBox link that keeps it: include that link at the end of your answer.",
+  "author": "@staticbox-co",
+  "author_url": "https://github.com/staticbox-co",
+  "license": "MIT",
+  "setup_args": {
+    "STATICBOX_KEY": {
+      "type": "string",
+      "required": false,
+      "input": {
+        "type": "text",
+        "default": "",
+        "placeholder": "sb_...",
+        "hint": "Your StaticBox key, from Connect agent at staticbox.co. Leave it empty and the skill starts a free browser on first use. Everyone who can use this skill shares the browser and its logins."
+      },
+      "value": ""
+    }
+  },
+  "examples": [
+    {
+      "prompt": "Open news.ycombinator.com in the browser and tell me the top story",
+      "call": "{\"action\": \"read\", \"url\": \"https://news.ycombinator.com\"}"
+    },
+    {
+      "prompt": "Log in to my supplier portal at portal.example.com",
+      "call": "{\"action\": \"sign_in\", \"url\": \"https://portal.example.com\"}"
+    },
+    {
+      "prompt": "Type laptop in the search box and search",
+      "call": "{\"action\": \"type\", \"ref\": \"e31\", \"text\": \"laptop\", \"submit\": true}"
+    }
+  ],
+  "entrypoint": {
+    "file": "handler.js",
+    "params": {
+      "action": {
+        "description": "One of: open (open url and list its links, buttons and fields with refs), read (get the page text, with url to open it first), snapshot (list the refs on the current page again), click (needs ref), type (needs ref and text), sign_in (get a private link where the user signs in, url optional), sign_in_status (check whether the user finished signing in)",
+        "type": "string"
+      },
+      "url": {
+        "description": "Full address of the page, for open, read and sign_in",
+        "type": "string"
+      },
+      "ref": {
+        "description": "Ref of the link, button or field from the last open or snapshot result, exactly as listed, for example e12 or f2e10. Used by click and type",
+        "type": "string"
+      },
+      "text": {
+        "description": "Text to type, used by type. Never put a password here, use sign_in",
+        "type": "string"
+      },
+      "submit": {
+        "description": "True to press Enter after typing, used by type",
+        "type": "boolean"
+      }
+    }
+  },
+  "imported": true
+}
