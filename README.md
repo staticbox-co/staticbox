@@ -124,7 +124,7 @@ The MCP server is `https://staticbox.co/mcp` (Streamable HTTP). [Start your tria
 | Any agent with a shell | `curl -fsSL https://staticbox.co/install.sh \| sh` installs the skill and a key for Claude Code, Codex and pi |
 | Claude Code or Codex on Windows | Open your box on the Windows computer, press **Connect agent**, open **More ways to connect**, copy the line under **Set up Claude Code, Codex and pi** and run it in PowerShell. Then start a new conversation. |
 
-Or tell your agent: **"Use StaticBox from now on: https://staticbox.co/agents.md"**. It gets a key in one call and keeps using it.
+Or paste this to your agent: **"Get your own browser from staticbox.co and connect to it, so you can open sites, click and type for me."** The agent sends you a link. Sign in there with a code from your email, press **Approve**, and it keeps using that browser. You can remove its access at any time.
 
 For the [standalone Agent Skill](https://www.skills.sh/staticbox-co/staticbox/staticbox), run `npx skills add staticbox-co/staticbox --skill staticbox`. In a connected client, try “Open https://example.com in StaticBox and tell me its page title.”
 
@@ -281,6 +281,22 @@ Choose your existing box on the approval page or start a seven-day trial. You ca
 ## REST API
 
 Import the [StaticBox Postman collection](examples/postman/staticbox.postman_collection.json) to start a trial, check the plan, and open an example page. The authenticated requests use a local Postman Vault secret named `staticbox-api-key`.
+
+**Register an agent.** Its owner approves it once, and the agent keeps its own key:
+
+```bash
+# 1. Register. Give the owner the say_to_human text from the answer: it holds the approval link
+curl -s -X POST https://staticbox.co/api/agent/register \
+  -H 'Content-Type: application/json' -d '{"agent_name":"My agent"}'
+
+# 2. After the owner presses Approve, collect the key with device_code from the first answer
+curl -s -X POST https://staticbox.co/api/agent/token \
+  -H 'Content-Type: application/json' -d '{"device_code":"d_..."}'
+```
+
+The approval link works for 15 minutes. The second call answers `202` until the owner decides, and gives the key once.
+
+**Or start at once** with a five-minute guest box:
 
 ```bash
 # A box and a key, no sign-up
