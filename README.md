@@ -4,6 +4,7 @@
 
 [![AllMCPs Verified](https://allmcps.com/api/badge/staticbox)](https://allmcps.com/mcp/staticbox?verify=1503435d-047d-46f1-b9f2-5d05fa44bbb4)
 [![Glama MCP](https://img.shields.io/badge/Glama-MCP%20Listing-2563eb)](https://glama.ai/mcp/connectors/co.staticbox/browser)
+[![StaticBox on AI Agents Listing](https://aiagentslisting.com/staticbox/badge.svg?claim=4661549ceeb387c180a9ebc7e12d40d3)](https://aiagentslisting.com/mcp/staticbox)
 
 A real Chrome for your AI agent to test your own sites and work in accounts you are allowed to use. It keeps your logins, runs on a real US home (ISP) IP, and you can watch it live or take over at any time.
 
