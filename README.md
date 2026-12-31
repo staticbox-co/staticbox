@@ -15,7 +15,7 @@ Looking at other hosted browsers? [Compare StaticBox with Browserbase](https://s
 ![StaticBox](assets/og.png)
 
 - **Real browser, real home IP.** Desktop Google Chrome on a real US home (ISP) IP, not a data centre.
-- **Stays signed in.** Cookies, saved passwords and 2FA codes live in the box. Your agent signs in with them without ever seeing a password.
+- **Keeps your logins.** Cookies, saved passwords and 2FA codes live in the box. Your agent signs in with them without ever seeing a password.
 - **Ready when your agent calls.** The box sleeps when idle and wakes in a few seconds with the same tabs and cookies.
 - **You stay in the loop.** Watch live, take over for a step, then hand it back.
 - **One call to start.** Try it as a 5-minute guest with no sign-up. Add your email for 7 days free, then $5/month.
@@ -27,7 +27,7 @@ Looking at other hosted browsers? [Compare StaticBox with Browserbase](https://s
 | Price | $5 a month | $20 a month |
 | Browser hours | Not metered | 100, then $0.12 each |
 | Home IP traffic | Included (trial: 1 GB) | 1 GB, then $12 per GB |
-| Best for | One agent that stays signed in | Many browsers at once |
+| Best for | One agent that keeps its logins | Many browsers at once |
 
 [See the full comparison and start free](https://staticbox.co/vs/browserbase?ref=github_readme_compare). No card needed.
 
@@ -73,7 +73,7 @@ Claude and ChatGPT in the browser connect with a web address instead: follow the
 | Pick up a browser tab from another agent-browser session | [Install the StaticBox provider](https://github.com/staticbox-co/agent-browser-plugin-staticbox) |
 | Keep the same tabs across Playwright MCP sessions | [Connect Microsoft Playwright MCP to StaticBox](examples/playwright-mcp/) |
 | Check a deployed page from an Activepieces flow | [Install the StaticBox piece](examples/activepieces/) |
-| Give Grok Bot a browser that stays signed in | [Add the StaticBox connector](integrations/grok-bot/) |
+| Give Grok Bot a browser that keeps its logins | [Add the StaticBox connector](integrations/grok-bot/) |
 | Give a Dify agent or workflow a browser, or check a staging page from it | [Install the StaticBox tool](integrations/dify/staticbox/) |
 | Check a deployment from Flowise | [Import the StaticBox staging workflow](integrations/flowise/) |
 | Give a model in Open WebUI its own browser | [Import the StaticBox Browser tool](integrations/open-webui/) |
@@ -90,9 +90,9 @@ Claude and ChatGPT in the browser connect with a web address instead: follow the
 | Report a staging smoke check in Jenkins | [Add the Jenkins staging check](examples/jenkins/) |
 | Give an n8n workflow or AI Agent a browser | [Install the n8n node](https://github.com/staticbox-co/n8n-nodes-staticbox) |
 | Pause for a person and resume in the same Chrome tab | [Try a browser handoff](examples/handoff/) |
-| Give Hermes Agent a browser that stays signed in | [Install the StaticBox plugin](integrations/hermes/) |
+| Give Hermes Agent a browser that keeps its logins | [Install the StaticBox plugin](integrations/hermes/) |
 | Use StaticBox as OpenClaw's own browser | [Set up the OpenClaw browser profile](integrations/openclaw/) |
-| Give a Mastra agent a browser that stays signed in | [Connect AgentBrowser to StaticBox](integrations/mastra/) |
+| Give a Mastra agent a browser that keeps its logins | [Connect AgentBrowser to StaticBox](integrations/mastra/) |
 | Give a Strands agent a browser that keeps its logins | [Connect Strands Agents over MCP](integrations/strands/) |
 | Give an AnythingLLM agent a browser that keeps its logins | [Import the StaticBox Browser skill](integrations/anythingllm/) |
 | Verify a staging deploy | [StaticBox Staging Check on GitHub Marketplace](https://github.com/marketplace/actions/staticbox-staging-check) |
