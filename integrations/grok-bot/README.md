@@ -1,6 +1,6 @@
 # Give Grok Bot a StaticBox browser
 
-Add StaticBox to Grok Bot as a custom connector. Grok Bot then opens pages in a real Chrome in the cloud that stays signed in between tasks, and you can watch or take over that browser from any device.
+Add StaticBox to Grok Bot as a custom connector. Grok Bot then opens pages in a real Chrome in the cloud that keeps your logins between tasks, and you can watch or take over that browser from any device.
 
 Tested in the Grok Bot desktop app on December 23, 2026.
 

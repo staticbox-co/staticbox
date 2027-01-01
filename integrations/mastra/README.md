@@ -1,4 +1,4 @@
-# Give a Mastra agent a browser that stays signed in
+# Give a Mastra agent a browser that keeps its logins
 
 Connect Mastra's `AgentBrowser` to StaticBox. Your agent then works in a real Chrome in the cloud that keeps its logins and open page between runs, on a home internet address. No browser to install on your server.
 

@@ -24,7 +24,7 @@ A card with **Open my browser** appears in the chat. Open it to watch the browse
 
 ### Sites where you have an account
 
-Ask for a page that needs a sign-in, for example "Open my GitHub notifications". The chat shows a button that opens the live browser. Sign in there and press **Done**, then tell the model to go on. Your password never passes through the chat or the model, and the browser stays signed in for next time.
+Ask for a page that needs a sign-in, for example "Open my GitHub notifications". The chat shows a button that opens the live browser. Sign in there and press **Done**, then tell the model to go on. Your password never passes through the chat or the model, and the browser keeps your logins for next time.
 
 ### Use a StaticBox browser you already have
 
