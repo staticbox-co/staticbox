@@ -28,7 +28,7 @@ Give your Dify agents and workflows a real Chrome browser. It runs in the cloud 
 
 ## Sites that need an account
 
-Open your browser at [staticbox.co/box](https://staticbox.co/box) and sign in to the site there. The agent works in the same browser and stays signed in. Passwords do not go through Dify.
+Open your browser at [staticbox.co/box](https://staticbox.co/box) and sign in to the site there. The agent works in the same browser, which keeps your logins. Passwords do not go through Dify.
 
 ## Who uses the browser
 
