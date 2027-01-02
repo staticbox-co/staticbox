@@ -64,6 +64,10 @@ Claude and ChatGPT in the browser connect with a web address instead: follow the
 
 ## Try a workflow
 
+> **Paused:** the direct connection for Playwright and Puppeteer (CDP) is not available right now. Use MCP or the web API for now.
+>
+> The Playwright, Puppeteer, Playwright MCP and agent-browser rows below need it, and so do OpenClaw, Mastra and Hermes Agent.
+
 | Goal | Start here |
 | --- | --- |
 | Check a page from a coding agent | [Run a live example and connect your agent](https://staticbox.co/claude-code?ref=github_workflows#first-check) |
@@ -168,6 +172,8 @@ You see the store open and sign in on your box page, and ChatGPT answers with si
 No **Add custom MCP server** in the menu? Your plan or workspace may not offer it. Use Claude Code, Codex, Cursor or another agent that can run commands instead: [give your agent its first page](#saved-your-box-give-your-agent-its-first-page).
 
 ### OpenClaw
+
+> **Paused:** this setup needs the direct connection (CDP), which is not available right now. Use MCP or the web API for now.
 
 Add StaticBox to `~/.openclaw/openclaw.json` as a remote browser profile. OpenClaw's built-in `browser` tool then opens, reads and clicks pages in your StaticBox.
 
@@ -314,7 +320,7 @@ curl -s -X POST https://staticbox.co/api/browser/navigate \
   -d '{"url":"https://example.com"}'
 ```
 
-Full reference for agents: https://staticbox.co/agents.md. A Playwright or Puppeteer client can also connect over CDP.
+Full reference for agents: https://staticbox.co/agents.md. The direct connection for Playwright and Puppeteer (CDP) is paused for now.
 
 ## Staging checks in GitHub Actions
 
