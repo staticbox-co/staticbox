@@ -1,5 +1,7 @@
 # Connect Playwright MCP to StaticBox
 
+> **Paused:** the direct connection for Playwright and Puppeteer (CDP) is not available right now, so the setup on this page does not work at the moment. Use [MCP](https://github.com/staticbox-co/staticbox#connect) or the [web API](https://github.com/staticbox-co/staticbox#rest-api) for now.
+
 Keep Microsoft's Playwright MCP tools and attach them to the same hosted Chrome across coding sessions. One agent can open a test page, then another can pick up its tab.
 
 With Node.js 22 or later installed, start a browser from this directory. No sign-up needed.

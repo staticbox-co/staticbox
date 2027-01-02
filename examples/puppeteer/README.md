@@ -1,5 +1,7 @@
 # Reuse a StaticBox tab from Puppeteer
 
+> **Paused:** the direct connection for Playwright and Puppeteer (CDP) is not available right now, so the setup on this page does not work at the moment. Use [MCP](https://github.com/staticbox-co/staticbox#connect) or the [web API](https://github.com/staticbox-co/staticbox#rest-api) for now.
+
 Open a page from one Puppeteer process and find the same tab in a second. Use this pattern when a deployment check or another browser job needs the tabs from an earlier run.
 
 Run these commands in order from this directory, with Node.js 22.12 or later installed. No sign-up and no local browser needed.

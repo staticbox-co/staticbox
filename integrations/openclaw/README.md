@@ -1,5 +1,7 @@
 # StaticBox for OpenClaw
 
+> **Paused:** the direct connection for Playwright and Puppeteer (CDP) is not available right now, so the setup on this page does not work at the moment. Use [MCP](https://github.com/staticbox-co/staticbox#connect) or the [web API](https://github.com/staticbox-co/staticbox#rest-api) for now.
+
 Give OpenClaw's built-in `browser` tool a hosted Chrome that keeps its tabs, cookies and sign-ins. OpenClaw connects to StaticBox as a [remote browser profile](https://docs.openclaw.ai/tools/browser/remote), so its own open, snapshot, click, type and screenshot actions run in your box.
 
 Tested with OpenClaw 2026.12.17.

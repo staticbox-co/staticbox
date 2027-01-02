@@ -1,5 +1,7 @@
 # staticbox
 
+> **Paused:** `cdp_url()` and the Playwright extra are not available right now. The `staticbox check` command does not use them and keeps working.
+
 A real Chrome for your Python scripts and agents. It runs in the cloud, keeps your logins between runs, and uses a real US home IP address. You can watch it live and take over at any time.
 
 ```sh
