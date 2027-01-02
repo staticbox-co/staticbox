@@ -1,5 +1,7 @@
 # StaticBox for Hermes Agent
 
+> **Paused:** the direct connection for Playwright and Puppeteer (CDP) is not available right now, so the setup on this page does not work at the moment. Use [MCP](https://github.com/staticbox-co/staticbox#connect) or the [web API](https://github.com/staticbox-co/staticbox#rest-api) for now.
+
 Give Hermes' built-in browser tools a real Chrome that keeps your logins and is ready when Hermes calls. Tabs, cookies and logins are still there in the next Hermes session, and you can watch or take over the same browser from any device.
 
 Tested with Hermes Agent 1.0.8.
