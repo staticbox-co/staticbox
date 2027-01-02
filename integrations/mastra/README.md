@@ -1,5 +1,7 @@
 # Give a Mastra agent a browser that keeps its logins
 
+> **Paused:** the direct connection for Playwright and Puppeteer (CDP) is not available right now, so the setup on this page does not work at the moment. Use [MCP](https://github.com/staticbox-co/staticbox#connect) or the [web API](https://github.com/staticbox-co/staticbox#rest-api) for now.
+
 Connect Mastra's `AgentBrowser` to StaticBox. Your agent then works in a real Chrome in the cloud that keeps its logins and open page between runs, on a home internet address. No browser to install on your server.
 
 Tested with `@mastra/agent-browser` 0.8.1 and `@mastra/core` 1.91.0 on December 23, 2026.
