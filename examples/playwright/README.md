@@ -1,5 +1,7 @@
 # Reconnect to the same Chrome tab with Playwright
 
+> **Paused:** the direct connection for Playwright and Puppeteer (CDP) is not available right now, so the setup on this page does not work at the moment. Use [MCP](https://github.com/staticbox-co/staticbox#connect) or the [web API](https://github.com/staticbox-co/staticbox#rest-api) for now.
+
 Open Example Domain from one Python process and find the same tab from a second. This is useful when one test run prepares a browser and the next run picks up its tabs.
 
 Run these commands in order from this directory. No sign-up and no local browser needed.
